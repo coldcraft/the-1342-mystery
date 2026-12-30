@@ -57,6 +57,21 @@
     "tags": ["pre-HIBP", "baseline"]
   },
   {
+    "id": "leakedsource-myspace-2016",
+    "title": "LeakedSource, MySpace top passwords table (mirrored)",
+    "url": "https://www.whatsmypass.com/category/password-info",
+    "archive_url": "",
+    "artifact_date": "2016-05-27",
+    "sort_date": "2016-05-27",
+    "org": "LeakedSource (original site defunct)",
+    "kind": "dataset",
+    "where": "Top-55 frequency table published with the MySpace breach disclosure; mirrored on third-party sites",
+    "group": "Dataset provenance",
+    "shows": "homelesspa 855,478, passer2009 130,740 and asdasd5 60,810: three strings that are frozen in Pwned Passwords like 1342's family turn out to be MySpace, with counts matching the 2017 aggregate. None of the nine strings in 1342's family appears in the table, which runs down to 50,719, so a block of 56,000 per string did not come from MySpace.",
+    "uncertain": "A mirror of a table whose original publisher is gone. This project confirmed the three strings are on the mirror page; the counts are as read by a research pass.",
+    "tags": ["equal-count-family", "ruled-out-source"]
+  },
+  {
     "id": "hibp-v1-2017",
     "title": "Troy Hunt, \"Introducing 306 Million Freely Downloadable Pwned Passwords\"",
     "url": "https://www.troyhunt.com/introducing-306-million-freely-downloadable-pwned-passwords/",
@@ -86,6 +101,21 @@
     "shows": "Counts in the BreachCompilation aggregate: 1342 57,304 (rank 336 of 1,000); 12413 56,223; 290966 56,611; wall.e 56,261; tudelft 56,186; DIOSESFIEL 56,165; PE#5GZ29PTZMSE 56,154; dpbk1234 56,091; U38fa39 56,073. For comparison 1234 468,344, 1111 94,884, 0000 58,921. A second plateau: gwerty123, zag12wsx, gwerty and 1g2w3e4r at 200,874 to 201,269 each.",
     "uncertain": "A third-party tabulation of a leaked aggregate; this project has not seen and will not download the underlying file. The gist does not say how lines were counted or whether case was folded.",
     "tags": ["breachcompilation", "1342-reported", "equal-count-family"]
+  },
+  {
+    "id": "pordon-2019",
+    "title": "Steve Pordon, \"BreachComp: A One-Year Retrospective\"",
+    "url": "https://neutronstar.org/passwordanalysis-v1_0.pdf",
+    "archive_url": "",
+    "artifact_date": "2019-01-21",
+    "sort_date": "2019-01-21",
+    "org": "Steve Pordon",
+    "kind": "study",
+    "where": "Self-published PDF analysis of the 1.4-billion-credential aggregate",
+    "group": "Dataset provenance",
+    "shows": "Ties anomalously frequent passwords in the aggregate to automated account creation and names homelesspa as an example. Does not mention 1342 or any of the other eight strings in its family.",
+    "uncertain": "Read by a research pass, not line by line by the editor; this project confirmed only that the document is live. General support for the bulk-registration reading, not evidence about the nine strings.",
+    "tags": ["breachcompilation", "equal-count-family"]
   },
   {
     "id": "hibp-v2-2018",
