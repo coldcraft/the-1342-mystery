@@ -28,6 +28,21 @@
     "tags": ["pre-HIBP", "no-1342", "keypad"]
   },
   {
+    "id": "wang-2017",
+    "title": "Wang, Gu, Huang and Wang, \"Understanding Human-Chosen PINs: Characteristics, Distribution and Security\"",
+    "url": "https://doi.org/10.1145/3052973.3053031",
+    "archive_url": "https://web.archive.org/web/20210808221242/http://wangdingg.weebly.com/uploads/2/0/3/6/20366987/asiaccs17_v10.pdf",
+    "artifact_date": "2017-04",
+    "sort_date": "2017-04-02",
+    "org": "Peking University and others, ACM ASIA CCS 2017",
+    "kind": "study",
+    "where": "Peer-reviewed paper",
+    "group": "Published statistics",
+    "shows": "Four-digit runs taken from four leaked password sets: Dodonew (1,223,677), CSDN (444,204), RockYou (1,780,587) and Yahoo (47,540). Table 3 gives each set's top ten: 1234, 1314 and years, nothing else. 1342 does not appear anywhere in the paper's text, and no other arrangement of 1234 appears as a four-digit code. Checked in two versions of the authors' copy (v10 and v12), which agree.",
+    "uncertain": "Only top tens are published, so 1342's rank in these sets is unknown. The counts are runs of exactly four digits inside longer passwords, not four-character passwords. The heatmap figures are images and were not read.",
+    "tags": ["pre-HIBP", "no-1342"]
+  },
+  {
     "id": "datagenetics-2012",
     "title": "Nick Berry, DataGenetics, \"PIN analysis\"",
     "url": "https://www.datagenetics.com/blog/september32012/",
