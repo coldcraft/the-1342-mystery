@@ -537,6 +537,20 @@
     "tags": ["coincidence"]
   },
   {
+    "id": "hpi-2023",
+    "title": "Hasso-Plattner-Institut, \"123456789: Das beliebteste Passwort 2023\"",
+    "url": "https://hpi.de/news/jahrgaenge/2023/123456789-ist-das-beliebteste-passwort-2023-in-deutschland.html",
+    "artifact_date": "2023-12-19",
+    "sort_date": "2023-12-19",
+    "org": "Hasso-Plattner-Institut (HPI), Prof. Christian Dörr",
+    "kind": "study",
+    "where": "HPI news, X post by @HPI_DE (20 Dec 2023), German-language press",
+    "group": "Published statistics",
+    "shows": "Top 10 leaked passwords for German users in 2023. gwerty123 at rank 10, target123 at rank 8. HPI's explanation: the results suggest cybercriminals themselves use the simplest passwords, for example for bot farms and disinformation campaigns, which would explain why these two appear so often. This is the only published institutional attribution of a second-plateau string to automated account creation.",
+    "uncertain": "No evidence or methodology is given for the bot-farm claim. The scope 'German leaked passwords' and its selection criteria are not described. gwerty123 is a second-plateau member, not one of the nine.",
+    "tags": ["bot-farm", "second-plateau"]
+  },
+  {
     "id": "cnbc-2025",
     "title": "CNBC Make It, \"These are the 50 most common four-digit PINs leaked on the dark web\"",
     "url": "https://www.cnbc.com/make-it/2025/02/12/most-common-four-digit-pins-leaked-on-the-dark-web-report.html",
