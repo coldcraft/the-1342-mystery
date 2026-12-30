@@ -64,8 +64,8 @@
   </div>
   <aside class="help" aria-labelledby="help-h">
     <div class="help-copy">
-      <h2 id="help-h">Have you seen 1342 somewhere?</h2>
-      <p>A bank leaflet, a manual, a demo screen, a training deck, a default code, a dataset. Any dated example, even half-remembered, is a lead. We will check it and credit you.</p>
+      <h2 id="help-h">Do you know where the block came from?</h2>
+      <p>1342 arrived with eight other strings, among them <code>tudelft</code>, <code>wall.e</code> and <code>DIOSESFIEL</code>, each counted the same number of times. If you know the 2017 combo lists, or have seen that set before, that is the lead we need. We will check it and credit you.</p>
     </div>
     <div class="actions">
       <a class="button" href="{{issue_url}}">Submit a lead</a>
@@ -78,12 +78,35 @@
 <div class="content">
 <section class="section prose" aria-labelledby="mystery">
 <h2 id="mystery">The mystery</h2>
-<p>A scrambled 1234, yes. But people who scramble 1234 pick 1324 or 4321, and in this data those were twelve and three times rarer than 1342. Nobody who published the figure explained it; the ABC said some people "tried to be clever", and every later article repeated the number. This site is an open investigation into where 1342 came from, with a public source ledger and a log of what has already been checked.</p>
+<p>A scrambled 1234, yes. But people who scramble 1234 pick 1324 or 4321, and in this data those were twelve and three times rarer than 1342. Nobody who published the figure explained it; the ABC said some people "tried to be clever", and every later article repeated the number. This site is an open investigation into where 1342 came from, with a public source ledger and a log of what has already been checked. It started as a search for a printed example. It turned into something else.</p>
 </section>
 
 <section class="section prose" aria-labelledby="twist">
 <h2 id="twist">What we found</h2>
-<p class="lede">The block of 1342s is real, it is old, and it has stopped growing.</p>
+<p class="lede">Nobody chose it. 1342 is one ninth of a block of bulk-made entries, and the block is from 2017.</p>
+<p>In the 1.4-billion-credential aggregate that circulated in December 2017, and again in the first counted release of Pwned Passwords two months later, nine strings with nothing in common sit at almost exactly the same count. One of them is 1342.</p>
+<p class="table-hint">Scroll the table to see all columns.</p>
+<div class="table-wrap" role="region" aria-label="The nine strings that share one count" tabindex="0"><table>
+<caption class="sr-only">Occurrence counts of nine strings in four dated lists</caption>
+<thead><tr><th scope="col">String</th><th scope="col">Dec 2017 aggregate</th><th scope="col">Feb 2018</th><th scope="col">Jun 2020</th><th scope="col">Dec 2026</th></tr></thead>
+<tbody>
+<tr><td><code>U38fa39</code></td><td>56,073</td><td>162,102</td><td>162,175</td><td>430,657</td></tr>
+<tr><td><code>dpbk1234</code></td><td>56,091</td><td>162,197</td><td>162,369</td><td>435,898</td></tr>
+<tr><td><code>PE#5GZ29PTZMSE</code></td><td>56,154</td><td>162,315</td><td>162,320</td><td>386,454</td></tr>
+<tr><td><code>DIOSESFIEL</code></td><td>56,165</td><td>162,397</td><td>162,471</td><td>443,704</td></tr>
+<tr><td><code>tudelft</code></td><td>56,186</td><td>162,439</td><td>162,522</td><td>430,440</td></tr>
+<tr><td><code>12413</code></td><td>56,223</td><td>162,505</td><td>162,650</td><td>189,429</td></tr>
+<tr><td><code>wall.e</code></td><td>56,261</td><td>162,667</td><td>162,773</td><td>427,620</td></tr>
+<tr><td><code>290966</code></td><td>56,611</td><td>163,431</td><td>163,582</td><td>405,285</td></tr>
+<tr><td><strong><code>1342</code></strong></td><td><strong>57,304</strong></td><td><strong>165,186</strong></td><td><strong>165,661</strong></td><td><strong>231,513</strong></td></tr>
+</tbody></table></div>
+<p class="caption">Sources: <a href="sources.html#src-breachcompilation-top1000-2018">top 1,000 of the 2017 aggregate</a>, Pwned Passwords <a href="sources.html#src-williams-v2-top20k-2018">V2</a> and <a href="sources.html#src-williams-v6-top20k-2020">V6</a> top 20,000, and <a href="sources.html#src-this-2026-family">our lookup of 30 December 2026</a>. Full table in <a href="{{repo_url}}/blob/main/data/equal-count-family.csv">equal-count-family.csv</a>.</p>
+<ul>
+  <li><strong>People cannot do this.</strong> A random 14-character string, a university's name, a Spanish phrase, a film title, a date and two short numbers were each used about 56,100 times, within a third of one percent of each other. Independent choices do not land on the same count. Something wrote these entries in bulk: most likely accounts registered by a program that rotated through a fixed list of nine passwords, or a fabricated list. The 2017 aggregate removed exact duplicate lines when it was built, so its 56,100 per string are different address and password pairs, about half a million in all.</li>
+  <li><strong>It was counted nearly three times.</strong> Each of the nine is 2.89 times larger in Pwned Passwords than in the 2017 aggregate, to three figures. Pwned Passwords sums occurrences across the lists it loads, and the 2017 lists overlapped.</li>
+  <li><strong>The human 1342 is ordinary.</strong> Take the block away and about 3,000 remain in 2018, 6,100 in 2024 and 69,300 today: a steady quarter of one percent of 1234's count, about rank 450 of 10,000. In 2012 lists it ranked about 572nd. In the snapshot behind the headlines, 96% of the 1342s were the block.</li>
+  <li><strong>That is also why it looked frozen.</strong> The block has not been added to since 2018, while the corpus around it grew ten-fold in 2025.</li>
+</ul>
 <figure class="growth" aria-labelledby="growth-title">
   <figcaption>
     <h3 id="growth-title">1342 count vs. corpus growth</h3>
@@ -109,19 +132,14 @@
   </dl>
   <p class="growth-summary"><strong>1.38×</strong> for 1342 <span class="growth-divider" aria-hidden="true"></span> <strong>9.5×</strong> for the corpus since August 2024</p>
 </figure>
-<ul>
-  <li><strong>It was there in 2018.</strong> A blog analysis of the Pwned Passwords V3 file, published 13 October 2018, already had 1342 at rank 3 with 1.1% of 14.5 million four-digit strings, about 159,000 occurrences. Nobody remarked on it for six years. <a href="sources.html#src-avian-2018">Source.</a></li>
-  <li><strong>It does not grow.</strong> Between August 2024 and December 2026 the corpus of four-digit strings grew 9.5 times. 1234 grew 11.5 times, 4321 10.5 times, 1324 8.6 times, 1243 9.2 times. 1342 grew 1.38 times, the lowest of all 10,000 strings. <a href="sources.html#src-this-2026-scan">Source.</a></li>
-  <li><strong>It is no longer in the top 50.</strong> Today 1342 is rank 83 at 0.084%. Anyone who repeats the ABC method now will not see it.</li>
-  <li><strong>It did not exist before Have I Been Pwned.</strong> Nick Berry's 2012 analysis of 3.4 million four-digit passwords does not list it; in that ordering it sits around rank 572, below 1324, 1243, 1423 and 1432. <a href="sources.html#src-datagenetics-2012">Source.</a></li>
-</ul>
-<p>Put together: roughly 140,000 to 160,000 "1342" passwords entered Pwned Passwords between August 2017 and July 2018, with the Exploit.in, Anti Public and Onliner Spambot combo lists, the 1.4-billion-credential aggregate, Pemiblanc, or a smaller source of that window, and nothing since has added to them at more than the ordinary rate. That rules out a general human habit and points at one or a few leaked databases. <strong>Which database, and what 1342 was doing in it, is the open question.</strong> A five-digit code, 12413, shows the same frozen signature and may share the source.</p>
+<p>One loose thread: since 2020 the seven longer strings in the family have more than doubled, while 1342 and 12413 gained only what ordinary rare numbers would. The date-like member, 290966, was 163,582 in 2020, 211,399 in August 2024 and 405,285 today; the dates either side of it are in the low thousands. The seven that grew are six characters or longer; the two that did not are four and five. Later lists that re-circulated the block seem to have dropped short passwords. That is an inference from nine strings.</p>
+<p><strong>What is still open: which list the block came from, what service those accounts were on, and why those nine strings.</strong> Published counts cannot answer that. Someone who knows the 2017 combo lists can.</p>
 <p><a href="evidence.html">The hypotheses and the evidence for each</a>.</p>
 </section>
 
 <section class="section arrangements" aria-labelledby="arrangements">
 <h2 id="arrangements">The 24 arrangements of 1234</h2>
-<p>Counts in the August 2024 snapshot. If 1342 were just "a clever 1234", it would sit with its siblings.</p>
+<p>Counts in the August 2024 snapshot. If 1342 were just "a clever 1234", it would sit with its siblings. Without the block it would: about 6,100, level with 1423.</p>
 <ol class="perms" role="list" aria-label="All arrangements of the digits 1 to 4, August 2024 counts">
   <li class="is-1234"><span class="pin">1234</span><span class="n">2,633,239</span><span class="perm-weave" aria-hidden="true"><i class="thread-1"></i><i class="thread-2"></i><i class="thread-3"></i><i class="thread-4"></i></span></li>
   <li class="is-1342"><span class="pin">1342</span><span class="n">168,286</span><span class="perm-weave" aria-hidden="true"><i class="thread-1"></i><i class="thread-3"></i><i class="thread-4"></i><i class="thread-2"></i></span></li>
@@ -159,7 +177,7 @@
 
 <section class="section prose help-end" aria-labelledby="help">
 <h2 id="help">How to help</h2>
-<p>The most useful single contribution is a count of 1342 in an archived Pwned Passwords V1, V2 or V3 file, which would bracket when the block arrived. The second is any dated document where 1342 appears as an example, default or demo code. The third is a correction: if something here is wrong, say so.</p>
+<p>The most useful single contribution is the source of the nine-string block: what the roughly 56,000 entries for <code>tudelft</code> or <code>U38fa39</code> in a 2017 combo list have in common, from someone with lawful research access. The second is a dated count for any of the nine between 2020 and 2026. The third is a correction: if something here is wrong, say so.</p>
 <p class="muted">Redact real PINs, card numbers and personal details before sharing anything.</p>
 <p class="actions"><a class="button" href="{{issue_url}}">Submit a lead</a> <a class="button secondary" href="{{correction_url}}">File a correction</a> <a class="button secondary" href="log.html">Read what has been checked</a></p>
 </section>

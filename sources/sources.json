@@ -72,6 +72,22 @@
     "tags": ["hibp", "sources"]
   },
   {
+    "id": "breachcompilation-top1000-2018",
+    "title": "Viktor Szépe, \"BreachCompilation TOP 1000 passwords\" (GitHub gist)",
+    "url": "https://gist.github.com/szepeviktor/2a103a61fc3d5236feb5d497280aabf8",
+    "archive_url": "",
+    "artifact_date": "2018-01-04",
+    "sort_date": "2018-01-04",
+    "org": "Viktor Szépe",
+    "kind": "dataset",
+    "where": "Public GitHub gist; a frequency table of password strings with counts, no account identifiers",
+    "group": "Dataset provenance",
+    "timeline": "Earliest dated count found. In the top 1,000 passwords of the 1.4-billion-credential aggregate of December 2017, 1342 appears 57,304 times, the fourth four-digit string, just below 0000 (58,921). Eight unrelated strings sit beside it with almost the same count, 56,073 to 56,611.",
+    "shows": "Counts in the BreachCompilation aggregate: 1342 57,304 (rank 336 of 1,000); 12413 56,223; 290966 56,611; wall.e 56,261; tudelft 56,186; DIOSESFIEL 56,165; PE#5GZ29PTZMSE 56,154; dpbk1234 56,091; U38fa39 56,073. For comparison 1234 468,344, 1111 94,884, 0000 58,921. A second plateau: gwerty123, zag12wsx, gwerty and 1g2w3e4r at 200,874 to 201,269 each.",
+    "uncertain": "A third-party tabulation of a leaked aggregate; this project has not seen and will not download the underlying file. The gist does not say how lines were counted or whether case was folded.",
+    "tags": ["breachcompilation", "1342-reported", "equal-count-family"]
+  },
+  {
     "id": "hibp-v2-2018",
     "title": "Troy Hunt, \"I've Just Launched Pwned Passwords Version 2\"",
     "url": "https://www.troyhunt.com/ive-just-launched-pwned-passwords-version-2/",
@@ -85,6 +101,22 @@
     "shows": "501,636,842 unique passwords, 3,033,858,815 total occurrences. Counts introduced: \"how many times it appeared in my data sources\". Names the 711M-row Onliner Spambot dump and \"the 1.4B clear text credentials from the dark web\" plus \"a heap of other separate sources\". Notes integrity problems in the 1.4B set, such as identical pairs appearing with different delimiters. Range API launched with no rate limit.",
     "uncertain": "How occurrences from overlapping lists are combined is not documented.",
     "tags": ["hibp", "sources", "counts"]
+  },
+  {
+    "id": "williams-v2-top20k-2018",
+    "title": "Royce Williams, \"pwnedpasswords-v2-top20k.txt\" (GitHub gist)",
+    "url": "https://gist.github.com/roycewilliams/281ce539915a947a23db17137d91aeb7",
+    "archive_url": "",
+    "artifact_date": "2018-02-22",
+    "sort_date": "2018-02-22",
+    "org": "Royce Williams",
+    "kind": "dataset",
+    "where": "Public GitHub gist by a password-cracking researcher: the 20,000 most frequent hashes of Pwned Passwords V2 with counts and, where cracked, the plaintext",
+    "group": "Published statistics",
+    "timeline": "The first Pwned Passwords release with counts, one day old: 1342 is already at 165,186, the third four-digit string after 1234 and 1111. The block was complete by 21 February 2018. The same eight companions are beside it at 162,102 to 163,431.",
+    "shows": "Pwned Passwords V2 (21 February 2018) counts: 1342 165,186 (about rank 245 of the cracked entries); 290966 163,431; wall.e 162,667; 12413 162,505; tudelft 162,439; DIOSESFIEL 162,397; PE#5GZ29PTZMSE 162,315; dpbk1234 162,197; U38fa39 162,102. Each is 2.89 times its BreachCompilation count (2.883 to 2.892). Reference: 1234 1,143,408; 1111 227,465; 0000 135,063; 4321 26,939.",
+    "uncertain": "13,520 of the 20,000 hashes carry a plaintext; ranks quoted are among those. The file is marked deprecated in favour of the V6 version.",
+    "tags": ["hibp", "1342-reported", "equal-count-family"]
   },
   {
     "id": "hibp-v3-2018",
@@ -112,10 +144,10 @@
     "kind": "study",
     "where": "Personal blog (live URL now returns 404; read from the Wayback Machine)",
     "group": "Published statistics",
-    "timeline": "Earliest observation of the anomaly found. Looked up all 10,000 four-digit SHA-1s in the Pwned Passwords V3 file (14,479,676 occurrences): 1342 is already rank 3 at 1.1%, roughly 159,000, ahead of 0000. The author does not remark on it.",
+    "timeline": "First published analysis to show the anomaly. Looked up all 10,000 four-digit SHA-1s in the Pwned Passwords V3 file (14,479,676 occurrences): 1342 is rank 3 at 1.1%, roughly 159,000, ahead of 0000. The author does not remark on it.",
     "shows": "Dataset: pwned-passwords-ordered-by-hash.txt downloaded 6 October 2018, file timestamp 11 July 2018, 517,238,891 hashes (the V3 file). All 10,000 four-digit numbers present; total four-digit frequency 14,479,676. Table: 1234 8.6%, 1111 1.7%, 1342 1.1%, 0000 1.0%, 1212 0.5%, 4444 0.4%, 1986 0.4%. Also notes a shortage of codes beginning with 0, suggesting part of the corpus passed through a step that stripped leading zeros.",
     "uncertain": "1.1% is a rounded share, so the implied count is 152,000 to 167,000. The post does not discuss 1342.",
-    "tags": ["hibp", "earliest-observation", "1342-reported"]
+    "tags": ["hibp", "1342-reported", "earliest-analysis"]
   },
   {
     "id": "ncsc-2019",
@@ -132,6 +164,22 @@
     "shows": "In the 100k list, 1342 is at line 276. Four-digit strings around it: 1234 (15), 1111 (133), 0000 (333), 1212 (1005), 4444 (1276). Consistent with a count in the 150,000 to 200,000 range in early 2019.",
     "uncertain": "The original NCSC file URL is dead; the SecLists mirror has 99,840 lines.",
     "tags": ["hibp", "1342-reported"]
+  },
+  {
+    "id": "williams-v6-top20k-2020",
+    "title": "Royce Williams, \"pwnedpasswords-v6-top20k.txt\" (GitHub gist)",
+    "url": "https://gist.github.com/roycewilliams/226886fd01572964e1431ac8afc999ce",
+    "archive_url": "",
+    "artifact_date": "2020-09-06",
+    "sort_date": "2020-06-19",
+    "org": "Royce Williams",
+    "kind": "dataset",
+    "where": "Public GitHub gist: the 20,000 most frequent hashes of Pwned Passwords V6 (19 June 2020) with counts and plaintext",
+    "group": "Published statistics",
+    "timeline": "Twenty-eight months and four releases later the nine have not moved: 1342 is at 165,661 (up 475), the others within 200 of their 2018 counts.",
+    "shows": "Pwned Passwords V6 counts: 1342 165,661; 290966 163,582; wall.e 162,773; 12413 162,650; tudelft 162,522; DIOSESFIEL 162,471; dpbk1234 162,369; PE#5GZ29PTZMSE 162,320; U38fa39 162,175. Reference: 1234 1,296,186 (matches the September 2020 Wayback capture in this ledger); 4321 30,445.",
+    "uncertain": "Gist created 6 September 2020 from the 19 June 2020 file.",
+    "tags": ["hibp", "1342-reported", "equal-count-family"]
   },
   {
     "id": "markert-2020",
@@ -280,6 +328,22 @@
     "shows": "Top 5 today: 1234 30,367,202 (10.96%), 1111 4,661,352, 0000 3,857,872, 2020 1,445,427, 1122 1,279,936. 1342: 231,513 (rank 83). Growth since 14 August 2024: 1234 11.5x, 1111 10.1x, 0000 11.8x, 4321 10.5x, 1324 8.6x, 1243 9.2x, 1342 1.38x, the lowest of all 10,000. Implied excess in the 2024 snapshot: about 142,000 occurrences that the 248 million newer entries did not reproduce. The link is the live range response containing 1342's SHA-1 suffix 9855165123B24E5B2B8386DCA1D7BCA247F.",
     "uncertain": "Assumes counts are only ever added to, which HIBP's version posts state but the API documentation does not. The 2024 column is Slon104's file, corroborated by ABC's matching percentages.",
     "tags": ["hibp", "1342-reported", "own-measurement"]
+  },
+  {
+    "id": "this-2026-family",
+    "title": "This investigation, the equal-count family: today's counts for every string in the 2018 and 2020 top-20,000 lists",
+    "url": "https://api.pwnedpasswords.com/range/B44D6",
+    "archive_url": "equal-count-family.csv",
+    "artifact_date": "2026-12-30",
+    "sort_date": "2026-12-30",
+    "org": "The 1342 Mystery",
+    "kind": "dataset",
+    "where": "Reproducible from the public API with the scripts in research/tools; tables in this repository",
+    "group": "Published statistics",
+    "timeline": "1342 is one of nine unrelated strings that entered the data as a single block of about 162,000 each. Seven have since more than doubled; only the two shortest, 1342 and 12413, stayed put. With the block subtracted, 1342 ranks about 450th of 10,000, where it was in 2012.",
+    "shows": "Looked up today's count for all 33,520 hashes in the two Williams lists and the BreachCompilation top 1,000. Nine strings share a count within 0.4% in 2018 (162,102 to 162,667 for the six with no ordinary use) and the same ratio to BreachCompilation (2.89). Today: wall.e 427,620; tudelft 430,440; U38fa39 430,657; dpbk1234 435,898; DIOSESFIEL 443,704; 290966 405,285; PE#5GZ29PTZMSE 386,454; 12413 189,429; 1342 231,513. Subtracting a 162,200 block leaves 1342 with about 3,000 in 2018, 6,100 in 2024 and 69,300 today: 0.23 to 0.26% of 1234's count at all three dates, share 0.021 to 0.025%, rank about 450 to 560. The link is the live range response containing the SHA-1 suffix of tudelft.",
+    "uncertain": "Equal counts show a mechanical origin but not which one: fixed-password bot registrations, a fabricated or padded list, or a block duplicated inside a combo list all fit. Why the seven longer strings grew after 2020 and the two shorter ones did not is inferred (a later re-circulation that dropped passwords under six characters), not shown.",
+    "tags": ["hibp", "1342-reported", "own-measurement", "equal-count-family"]
   },
   {
     "id": "wayback-1234-series",

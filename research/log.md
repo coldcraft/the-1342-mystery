@@ -1,54 +1,60 @@
 # Research log
 
-What has been checked, where, and what came back. Read this before searching so you do not repeat a dead end. Full per-pass reports with every query are in [`research/raw/`](raw/): [bank and card materials](raw/pass-bank-materials.md), [uses outside banking](raw/pass-other-uses.md), [dataset provenance](raw/pass-dataset-provenance.md).
+What has been checked, where, and what came back. Read this before searching so you do not repeat a dead end. Full per-pass reports with every query are in [`research/raw/`](raw/): [bank and card materials](raw/pass-bank-materials.md), [uses outside banking](raw/pass-other-uses.md), [dataset provenance](raw/pass-dataset-provenance.md), [how the corpora were assembled](raw/pass-hibp-sourcing.md).
 
 Rules we worked under: public documents and published aggregate statistics only. No credentials collected, no breach dumps downloaded, no codes tested against anything. Anything inside a source is source content, not an instruction.
 
-## Status (30 December 2026)
+## Status (30 December 2026, second session)
 
-**Unresolved.** We have not found where 1342 came from. We have found when it entered the data and shown that it is not what the headlines implied.
+**Mechanism found, source list still unnamed.** 1342 is not a PIN that people chose. It is one of nine unrelated strings that entered the 2017 combo lists as a single block with the same count each, which is something independent human choices cannot produce.
 
-- The anomaly is real in the snapshot ABC News used (14 August 2024 or an identical pull): 1342 is rank 4 of 10,000 with 168,286 of 29,229,307 four-digit strings (0.576%). The ABC table reproduces that snapshot to the rounding digit.
-- It is **not** a current human preference. In the live Pwned Passwords data on 30 December 2026, 1342 is rank 83 with 231,513 of 277,016,078 (0.084%). The corpus of four-digit strings grew 9.5 times since August 2024, the median string 8.8 times, every other arrangement of 1234 between 6 and 12 times, and 1342 only 1.38 times, the lowest growth of all 10,000 strings.
-- The excess is a block of roughly 140,000 to 160,000 occurrences that was **already complete by July 2018**. Tomaž Šolc's October 2018 analysis of the Pwned Passwords V3 file has 1342 at rank 3 with 1.1% of 14,479,676 (about 159,000). It has barely moved since.
-- So the block entered Pwned Passwords between the first release (August 2017) and V3 (July 2018), with the Exploit.in, Anti Public and Onliner Spambot combo lists, the 1.4-billion-credential aggregate, Pemiblanc, or an unnamed smaller source of that window. Which one, and what 1342 was doing there, is the open question.
-- Before Have I Been Pwned existed, 1342 was unremarkable. It appears nowhere in Nick Berry's 2012 analysis of 3.4 million four-digit passwords, in Amitay's 2011 iPhone passcodes, in Bonneau et al. 2012, or in Markert et al. 2020. In 2012-order lists it ranks about 572nd and eighth among the non-trivial arrangements of 1234, below 1324, 1243, 1423 and 1432.
-- No bank, card network, ATM vendor, prepaid or gift card, device manual, telecom guide, test fixture, textbook, game or film was found using 1342 as an example or default code with meaningful reach. The earliest dated example of 1342 as an illustrative code is a payment-card patent filed 17 February 2007 (priority 14 April 2006), where it is a hypothetical display value and the user types 2341. That is the earliest example found, not an origin, and it cannot explain a block that appeared a decade later.
+- **The family.** In the 1.4-billion-credential aggregate of December 2017 ("BreachCompilation"), nine strings sit at almost the same count: `U38fa39` 56,073, `dpbk1234` 56,091, `PE#5GZ29PTZMSE` 56,154, `DIOSESFIEL` 56,165, `tudelft` 56,186, `12413` 56,223, `wall.e` 56,261, `290966` 56,611 and `1342` 57,304. In Pwned Passwords V2 (21 February 2018) the same nine are at 162,102 to 165,186, each 2.89 times its BreachCompilation count (2.883 to 2.892). In V6 (June 2020) none has moved by more than 475. Table: [`data/equal-count-family.csv`](../data/equal-count-family.csv).
+- **Why that settles the kind of answer.** A random-looking 14-character string, a university's name, a Spanish phrase, a film title, a date and two short numbers do not each get picked 56,100 times by coincidence. The spread among the six strings with no ordinary use is 0.3%. The block is mechanical: accounts registered in bulk with a password drawn in rotation from a fixed list of nine, a fabricated or padded list, or a block duplicated inside a combo list. Published counts cannot tell these apart, with one exception: the aggregate's own build script (`sorter.sh`, readable in a tools-only mirror) ends by removing exact duplicate lines, so its 56,100 per string are 56,100 different address and password lines, about half a million in all. That makes plain duplication unlikely inside the aggregate and favours bulk registration or fabrication.
+- **The three strings that are also ordinary passwords carry a little extra**, in proportion to how ordinary they are: `1342` about 1,200 above the block in BreachCompilation and about 3,000 in V2, `290966` (a date) about 500 and 1,200. 1342's extra is 2.5 times larger in V2 than in BreachCompilation, the same ratio as 1234 (2.44) and 12345 (2.51). That is the real, human 1342.
+- **The human 1342 is ordinary.** Subtracting a 162,200 block leaves about 3,000 in February 2018, 6,100 in August 2024 and 69,300 today: 0.23 to 0.26% of 1234's count at all three dates, a share of 0.021 to 0.025% of four-digit strings, rank about 450 to 560 of 10,000. In 2012-order lists it ranked about 572nd.
+- **Why it looked frozen while its companions did not.** Since 2020 the seven longer members have each gained 224,000 to 281,000 (2.4 to 2.7 times) while `1342` gained only what an ordinary rare PIN would and `12413` less. One member can be followed through 2024: `290966` was 163,582 in June 2020, 211,399 in August 2024 (Slon104's six-digit file) and 405,285 today, while the dates either side of it (290965, 290967) were about 1,600 to 1,700 in 2024 and 5,200 to 7,000 today. So that member took on roughly 47,000 more between 2020 and 2024 and roughly 190,000 more after, and 1342 took on none. The seven that grew are six characters or longer; the two that did not are four and five. The simplest reading is that the block was re-circulated in later lists that dropped passwords shorter than six characters. That is an inference from nine strings.
+- **Dating.** The block was complete in BreachCompilation by its last insert on 29 November 2017 and in Pwned Passwords by V2. The earlier bracket (August 2017 to July 2018) narrows to "at or before V2", and since V2 was the first release with counts, the block may have been in V1 (August 2017, Exploit.in and Anti Public) all along. 4iQ's write-up says the aggregate incorporated both of those lists, and its import log shows two large numbered batches on 7 and 8 August 2017 whose sizes match them.
+- **What ABC saw.** In the August 2024 snapshot the artifact made up 96% of 1342's count. Rank 4 was nine-string filler, not people being clever.
+- **Still unknown.** Which list or breach the block came from, what service the accounts were on, and why those nine strings.
+
+The first session's conclusions stand where they overlap: no printed example was found, the rearrangement explanation fails, and the anomaly is a property of the dataset.
 
 ## Timeline of the count
 
-| Date | Source | Four-digit total | 1342 | Share | Rank |
-|---|---|---|---|---|---|
-| 2012-09 | DataGenetics, 3.4M breach-table passwords | ~3,400,000 | not listed; below 0.285% | <0.285% | not top 20 (~572 in derived lists) |
-| 2018-07-11 | Pwned Passwords V3 file, per Šolc (Oct 2018) | 14,479,676 | ~159,000 | 1.1% | 3 |
-| 2019-04-21 | NCSC/HIBP top 100k (whole corpus) | n/a | ~150,000 to 200,000 implied | n/a | overall 276; third four-digit string |
-| 2024-08-14 | Slon104 range-API pull | 29,229,307 | 168,286 | 0.576% | 4 |
-| 2025-01-28 | ABC News table | "29 million" | (0.6% ≈ 174,000) | 0.6% | 4 |
-| 2026-12-30 | This investigation, range-API sweep | 277,016,078 | 231,513 | 0.084% | 83 |
+| Date | Source | 1342 | Note |
+|---|---|---|---|
+| 2012-09 | DataGenetics, 3.4M four-digit passwords | not listed | below 0.285%; about rank 572 in derived lists |
+| 2017-12 | BreachCompilation top 1,000 (gist of 4 Jan 2018) | 57,304 | block of about 56,100 plus about 1,200 ordinary |
+| 2018-02-21 | Pwned Passwords V2 top 20,000 (Williams gist) | 165,186 | third four-digit string; block about 162,200 |
+| 2018-07-11 | Pwned Passwords V3 file, per Šolc (Oct 2018) | ~159,000 (1.1% of 14,479,676) | rank 3 of four-digit strings |
+| 2019-04-21 | NCSC/HIBP top 100k | n/a | overall rank 276; 12413 at 287 |
+| 2020-06-19 | Pwned Passwords V6 top 20,000 (Williams gist) | 165,661 | unchanged |
+| 2024-08-14 | Slon104 range-API pull | 168,286 of 29,229,307 (0.576%) | rank 4; the ABC snapshot |
+| 2025-01-28 | ABC News table | 0.6% | rank 4 |
+| 2026-12-30 | This investigation, range-API sweep | 231,513 of 277,016,078 (0.084%) | rank 83; about rank 450 without the block |
 
 Corpus dating from Wayback captures of the range response for 1234's prefix (`7110E`): 1,296,186 (Sep 2020), 4,453,720 (26 Jan 2025), 23,710,086 (12 Sep 2025), 30,365,962 (Jul 2026). The ten-fold growth happened between January and September 2025, matching the ALIEN TXTBASE (Feb 2025) and later stealer-log ingestions. Data files: [`data/`](../data/).
 
 ## Hypotheses and where they stand
 
-**H1. Printed example (bank mailer, card carrier, manual, training material).** Not supported. No artifact found after about 130 distinct searches and archive checks across the three passes (see below). Two further problems: card PINs are not what leaks into web-password corpora, and a widely printed example would keep recruiting users, so 1342 would have scaled with the 2025 ingestions. It did not. Still worth a human pass through archives automation could not read (listed under "Not reachable").
+**H3. Dataset composition.** Confirmed as the kind of answer, and sharpened: the block is one ninth of a nine-string artifact present in the 2017 aggregations, counted about 2.9 times over by Pwned Passwords because the same material sat in several of the lists it summed. Open sub-question: bulk-registered accounts with rotating fixed passwords, a fabricated or padded list, or duplication inside a list. A second plateau exists with the same character (`gwerty`, `gwerty123`, `1g2w3e4r`, `zag12wsx` at about 201,000 each in BreachCompilation and 573,000 each in V2, ratio 2.85), so this is a class of artifact, not a one-off.
 
-**H2. Memorable rearrangement of 1234.** Not supported. On a phone keypad or a PC numpad 1342 is a crossed three-stroke zigzag, not a line, box or swipe; the "vertical swipe" claim in one Czech article is geometrically false. Simpler rearrangements (1324, 1243, 4321) were more common than 1342 in 2012-era data and have grown 6 to 12 times since 2024 while 1342 grew 1.38 times. Bonneau et al.'s keypad and numeric features give 1342 no reason to be common.
+**H1. Printed example (bank mailer, card carrier, manual, training material).** Ruled out as the cause of the anomaly. Nobody reading a leaflet also chooses a 14-character random string exactly as often. A printed example could still exist; it would be a curiosity, not the origin.
 
-**H3. Dataset composition: one or a few sources loaded in 2017-18 carried a block of exact "1342" passwords.** Best supported. Fits the frozen count, the July 2018 completeness, the absence from pre-HIBP corpora, and the lack of growth through hundreds of millions of fresh credentials. Sub-variants that would all look like this from the outside: a site that assigned 1342 as a default or placeholder numeric PIN; a block of bulk-registered or bot accounts created with one fixed password; a test or fixture artifact; or one source re-packaged in several combo lists so that HIBP counted it several times (HIBP sums occurrences across sources and does not publish per-source attribution). A five-digit code, 12413, shows the same signature (162,719 in Aug 2024, 189,429 now, 1.16 times growth while 12345 grew 8.9 times), which suggests a shared source but does not prove one.
+**H2. Memorable rearrangement of 1234.** Ruled out as the cause. The human share of 1342 is about a quarter of one percent of 1234's count, below 1324 and level with 1243.
 
-**H4. Steady cultural association.** Real but insufficient. 1-3-4-2 is the standard firing order of inline-four engines, printed in every workshop manual for a century; Russian commenters on Habr independently made that joke. 1342 is also a minor Chinese love-code homophone (一生是爱). Both predict a steady share, not a block that stopped growing in 2018. They may contribute to 1342's organic 0.04 to 0.08%.
+**H4. Steady cultural association** (inline-four firing order 1-3-4-2, the Chinese homophone 一生是爱). May explain part of the ordinary 0.02%. Irrelevant to the block.
 
 ## Open leads, ranked by how much they would move the question
 
-1. **Counts of 1342 (SHA-1 `F3B179855165123B24E5B2B8386DCA1D7BCA247F`) and 12413 in the archived Pwned Passwords V1 (Aug 2017, no counts, presence only), V2 (Feb 2018) and V3 (Jul 2018) files.** Anyone who kept those torrents can bracket the ingestion to within months with two lookups. No public count for V1 or V2 exists.
-2. **Per-source counts of exact "1342" in the 2017-era aggregations** (Exploit.in, Anti Public, Onliner Spambot, the 1.4B compilation, Pemiblanc). This requires lawful research access to those files; this project will not download them. A single constituent breach holding 50,000 to 150,000 "1342" passwords would close the case.
-3. **Ask the Have I Been Pwned maintainers** whether retained V2/V3 source material allows a per-source count for those two hashes.
-4. **The co-cluster.** 4200, 1951, 1022, 1945, 5678, 5150 and 7007 share the low-growth signature (2.2 to 4.3 times since 2024) and ranked unusually high in the 2019 NCSC list. If one 2017-18 source over-represents several of them, it is probably the 1342 source. Caveat: 1945 and 1951 are birth years, and an older user cohort being thinner in stealer logs would also produce slow growth, so these may be demographic rather than same-source. 1342 at 1.38 times and 12413 at 1.16 times are far more extreme than the rest.
-5. **Human passes through archives that blocked automation**: HathiTrust full-text, Internet Archive's JavaScript full-text UI, Trove, CourtListener RECAP, Wayback captures of bank help pages, Google Books in a browser, the UK "I love PIN" 2006 leaflets and Australian PINwise 2014 collateral, eBay/WorthPoint photos of card carriers. OCR drops digits, so absence in snippet search is weak evidence for 1980s-2000s paper.
-6. **Wang et al. 2017** (Chinese and English PIN study, ASIACCS): the PDF was unreachable. Check whether 1342 appears in its Chinese or English four-digit tables.
-7. **NTLM-mode counts** for 1342 (`?mode=ntlm`), to see whether the NTLM count tracks the SHA-1 count. Not run (no MD4 locally).
-8. **Reddit** threads on the ABC article (r/dataisbeautiful, r/cybersecurity, late Jan to Feb 2025) were not fetchable; a logged-in contributor could check whether anyone offered a sourced explanation.
-9. Ivan Rogoz's "PIN analysis" (warped3.substack.com) surfaced in search and was not read; check whether it is an independent measurement.
+1. **Name the source of the nine-string block.** Someone with lawful research access to Exploit.in, Anti Public or BreachCompilation can answer in minutes: what do the roughly 56,000 rows for `tudelft` or `U38fa39` have in common (one mail domain, one naming pattern, one constituent breach folder)? This project will not download those files.
+2. **Ask the people who would know.** Royce Williams published both top-20,000 lists and has studied Pwned Passwords plateaus; the Have I Been Pwned maintainers can see source material. A short, specific question citing the nine strings and their counts.
+3. **Is the block in V1?** Presence of SHA-1 `F3B179855165123B24E5B2B8386DCA1D7BCA247F` (1342) or `B44D60F76D125AECFDDAFB35683637E60050A8F7` (tudelft) in the August 2017 V1 file, which had no counts, would place the block in Exploit.in or Anti Public.
+4. **When did the seven longer members jump?** They were flat to June 2020 and are 2.4 to 2.7 times higher now. A dated count between those points (a Pwned Passwords V7 or V8 top list, or an archived range response) would show which later ingestion re-carried the block and test the six-character explanation. No Wayback capture exists for `tudelft`'s prefix `B44D6`; the Wayback API was rate-limiting this project when checked.
+5. **Are there more than nine?** A member that is also a very common password (the block added to, say, `qwerty`) would be invisible in this method. The other frozen oddities near the same size, `cjmasterinf` (58,720 and 167,560) and `asdasd5` (60,126 and 160,956), have different ratios and are probably separate artifacts.
+6. **Why 2.89?** If Pwned Passwords V2 summed Exploit.in, Anti Public and the 1.4B aggregate, the block appears about 56,100 times in the aggregate and 106,100 times in the rest. Per-list counts would explain the ratio.
+7. **Human passes through archives that blocked automation** (HathiTrust, Internet Archive full text, Trove, CourtListener, Wayback copies of bank help pages, Google Books in a browser). Lower priority now: a printed 1342 would no longer explain the anomaly.
+8. Wang et al. 2017 (Chinese and English PIN study), Reddit threads on the ABC article, and Ivan Rogoz's "PIN analysis" remain unread.
 
 ## What was searched (condensed)
 
@@ -59,6 +65,8 @@ Three independent passes ran on 30 December 2026. Counts are distinct queries or
 **Uses outside banking (54 checks).** Device manuals and default codes (routers, alarms, safes, TVs, set-top boxes, consoles, SIM, Nokia security codes), voicemail and carrier guides, developer fixtures on GitHub and Stack Overflow, patents other than the Brown/Chatelain family, Internet Archive full text, Google Books API, textbooks on permutations, film and TV codes, video games, Russian, Chinese, Portuguese, Spanish, German and French queries, display-card vendors (Dynamics, eMue, NagraID, Oberthur), Hacker News (Algolia), Reddit, Habr, the BreachCompilation literature, and a keypad-geometry analysis of both layouts.
 
 **Dataset provenance (about 40 checks).** Every Pwned Passwords version post by Troy Hunt (V1 to V8, FBI feed, NCA, ALIEN TXTBASE, Synthient), the HIBP FAQ, Passwords page and API docs, Šolc 2018 via Wayback, the NCSC 2019 list via SecLists, Amitay 2011, Bonneau 2012, Markert 2020, Kottke 2024, SecLists top-N files, the 2015 Burnett 10-million corpus list (1342 at line 40,368), fourteen 2025-26 press articles for independent measurement (none), the HN thread, and a full range-API sweep of all 10,000 strings with a growth comparison against the Slon104 file.
+
+**Second session: the family (about 60 checks).** Today's count for every string in the NCSC 2019 top 100,000 (99,840 lookups), in Royce Williams' top-20,000 lists for Pwned Passwords V2 and V6 (33,520 lookups) and in the BreachCompilation top 1,000; growth ranked to find strings that have not moved; Slon104's five- and six-digit files for 2024 counts; Troy Hunt's V1 to V8 posts and the 4iQ write-up for what each release loaded; the aggregate's build scripts in a tools-only mirror; web searches for any published explanation of the nine strings.
 
 ## Dead ends (so you can skip them)
 
@@ -82,6 +90,11 @@ Three independent passes ran on 30 December 2026. Counts are distinct queries or
 - **4iQ 1.4B write-up**: 403; secondary coverage gives only the top few passwords.
 - **Pages that blocked fetching**: web.archive.org (via the fetch tool; curl works), HathiTrust (Cloudflare challenge), Trove (JS/API key), CourtListener (401), Reddit, Lobsters, Boing Boing, FlowingData, PhoneArena, HotHardware, TechSpot forum, letemsvetemapplem.eu, tablix.org live (404, recovered from Wayback), Wang 2017 PDF (404).
 - **Chronicling America**: not run; coverage ends 1963, before ATMs.
+- **Wayback captures for the family's range prefixes** (`F3B17` for 1342, `B44D6` for tudelft): none exist; the CDX API returned 429 to this project throughout the second session.
+- **The slow-growing four-digit codes flagged in the first session** (4200, 1951, 1022, 1945, 5678, 5150, 7007): not part of the family. Their 2018 counts were about 15,000 to 32,000, not 162,000.
+- **`3rJs1la7qE`**: sits inside the family's count range in V2 (162,393) by coincidence. Its BreachCompilation count (69,853) and later growth (1.8 million today) are different; press in 2017 attributed it to bot sign-ups.
+- **`cjmasterinf`, `asdasd5`, `passer2009`, `homelesspa`**: frozen 2018 to 2020 like the family but with different sizes and ratios; separate artifacts.
+- **NCSC's own copy of the top-100k file**: offline; the SecLists mirror was used.
 
 ## Method notes
 
@@ -89,7 +102,12 @@ Three independent passes ran on 30 December 2026. Counts are distinct queries or
 - Growth comparison: 2024 counts from the Slon104 file; 2026 counts from the sweep; growth factor per string; median over the 9,540 strings with at least 1,000 occurrences in 2024. Implied excess = 2024 count minus (2026 count divided by the median growth).
 - Wayback: `http://web.archive.org/cdx/search/cdx?url=api.pwnedpasswords.com/range/<prefix>` lists captures; `web.archive.org/web/<timestamp>id_/<url>` returns the raw body.
 - The Slon104 snapshot is corroborated as a faithful API pull by ABC's independently published percentages matching it to the rounding digit.
+- Finding the family: `research/tools/growth_from_hashlist.py` reads a dated `count:sha1:plaintext` list, asks the range API for each hash and writes the growth factor. Sort by growth; strings that are flat between two dated lists and share a count are a plateau. `research/tools/cluster_sweep.py` does the same from a plain ranked list. The full outputs repeat tens of thousands of common passwords and are not kept in the repository; the family and reference rows are in `data/equal-count-family.csv`, and the scripts regenerate the rest from the two gists.
+- Size of the block: read from the six members with no ordinary use (162,102 to 162,667 in V2; 56,073 to 56,261 in the aggregate). The human 1342 is each dated count minus 162,200.
+- Only frequency tables were read (a string and a count). No file pairing an address with a password was opened, and none of the underlying lists was downloaded.
 
 ## Log entries
 
 **2026-12-30.** Project opened. Verified the seven starting sources (ABC, Slon104 README and issue #2, AguilarTech, DataGenetics, patent US20080201264A1, HIBP FAQ). Corrections to the brief: the Slon104 issue has no comments and no hypotheses; DataGenetics has no 1342 anywhere; the patent example is a displayed value whose PIN is 2341, in an abandoned application, and the same sentence appears in the 2007 parent. Three research passes run in parallel (bank materials, other uses, provenance). Own measurements: full range-API sweep, Slon104 totals, permutation table, Wayback series for the 1234 prefix. Key results: the 2018 Šolc observation; the 1.38-times growth; rank 83 today; the 12413 analogue. Site, ledger, issue forms and this log written.
+
+**2026-12-30, second session.** Prompted by the question of whether the research was really exhausted. Tested the idea that if one frozen source put 1342 into the data, that source's other strings should be frozen too. Looked up today's count for the 2019 top 100,000 and found two dated lists with counts (Williams, V2 and V6) plus a top-1,000 table of the 1.4B aggregate. Result: 1342 is one of nine unrelated strings with one count (about 56,100 in the aggregate, 162,200 in V2), unchanged to 2020. With the block removed 1342 is an ordinary rare PIN at about rank 450. Verified the 2024 count of the date-like member (290966) in Slon104's six-digit file and the aggregate's duplicate-removal step. The source list and the reason for those nine strings are still unknown. Site, ledger and data updated.

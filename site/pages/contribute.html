@@ -1,7 +1,7 @@
 <header class="page-intro">
   <div class="opening-copy">
     <h1>How to help</h1>
-    <p class="lede">Two paths. An issue for a lead you have, a pull request for a source record or a dead end you want on the record. Partial leads are welcome; "I remember a leaflet" is a lead.</p>
+    <p class="lede">Two paths. An issue for a lead you have, a pull request for a source record or a dead end you want on the record. Partial leads are welcome; "I have seen that set of passwords before" is a lead.</p>
   </div>
 </header>
 <div class="content contribute">
@@ -21,9 +21,10 @@
     <p>A GitHub issue form asks for the source URL or a redacted image, the approximate date, the organization, where it circulated, your region, and what 1342 is doing in the document. Five fields, two minutes.</p>
     <p>Most wanted, in order:</p>
     <ol>
-      <li>The count of 1342 (SHA-1 <code>F3B17 9855165123B24E5B2B8386DCA1D7BCA247F</code>) and 12413 in an archived Pwned Passwords V2 or V3 file, or its presence in V1.</li>
-      <li>Any dated document where 1342 is an example, default or demo code, with where and when it circulated.</li>
-      <li>A sourced memory: "the X service told us to use 1342" or "our site set everyone's PIN to 1342".</li>
+      <li>The source of the nine-string block. If you have lawful research access to Exploit.in, Anti Public or the 1.4-billion aggregate of 2017: what do the roughly 56,000 entries for <code>tudelft</code> or <code>U38fa39</code> have in common? Describe the pattern (mail domain, naming scheme, which breach folder). Do not post addresses or rows.</li>
+      <li>Whether SHA-1 <code>F3B17 9855165123B24E5B2B8386DCA1D7BCA247F</code> (1342) or <code>B44D6 0F76D125AECFDDAFB35683637E60050A8F7</code> (tudelft) is in the Pwned Passwords V1 file of August 2017.</li>
+      <li>A dated count for any of the nine strings between June 2020 and today, from a kept copy of Pwned Passwords V7 or V8 or a saved range response.</li>
+      <li>A sourced memory of the set itself: a bot-registration tool, a spam kit or a test list that used <code>wall.e</code>, <code>DIOSESFIEL</code>, <code>dpbk1234</code>, 12413 and 1342 together.</li>
       <li>A correction to anything on this site: <a href="{{correction_url}}">correction form</a>.
         <p class="muted">Redact real PINs, card numbers and personal details before sharing anything.</p>
       </li>
@@ -50,5 +51,6 @@
 <section class="section prose" aria-labelledby="reproduce">
 <h2 id="reproduce">Reproduce the measurement</h2>
 <p>SHA-1 each string from 0000 to 9999. Request <code>https://api.pwnedpasswords.com/range/</code> followed by the first five hex characters. Read the count on the line whose 35-character suffix matches. Have I Been Pwned states there is no rate limit and no key is needed. Compare against the files in <a href="{{repo_url}}/tree/main/data">data/</a>. If your 1342 count differs from ours by more than the day's drift, tell us.</p>
+<p>For the nine-string family, the two scripts in <a href="{{repo_url}}/tree/main/research/tools">research/tools</a> look up today's count for every entry in a dated top list and print the growth, so the strings that have not moved stand out. They read public counts only.</p>
 </section>
 </div>
