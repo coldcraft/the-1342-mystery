@@ -1,5 +1,13 @@
-<div class="log">
-{{log_toc}}
+<header class="page-intro">
+  <div class="opening-copy">
+    {{log_intro}}
+  </div>
+</header>
+<div class="content log">
+<details class="log-contents">
+  <summary>Jump to a section</summary>
+  {{log_toc}}
+</details>
 {{log}}
 <hr>
 <p class="muted">This page is rendered from <a href="{{repo_url}}/blob/main/research/log.md">research/log.md</a>. The three raw pass reports with every query are in <a href="{{repo_url}}/tree/main/research/raw">research/raw</a>. To add a dead end or a lead, edit the log in a pull request or <a href="{{issue_url}}">file an issue</a>.</p>

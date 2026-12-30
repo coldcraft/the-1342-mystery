@@ -1,6 +1,16 @@
-<h1>Evidence and hypotheses</h1>
-<p class="lede">What is established, what is inferred, and what discovery would move each explanation forward. Terms are kept apart on purpose: <em>earliest observation</em> is the first published measurement of the anomaly; <em>earliest example</em> is the oldest dated document using 1342 as a code; <em>origin</em> is what put 140,000-odd 1342s into the data, and it is unknown.</p>
-
+<header class="page-intro">
+  <div class="opening-copy">
+    <h1>Evidence and hypotheses</h1>
+    <p class="lede">What is established, what is inferred, and what discovery would move each explanation forward. Terms are kept apart on purpose: <em>earliest observation</em> is the first published measurement of the anomaly; <em>earliest example</em> is the oldest dated document using 1342 as a code; <em>origin</em> is what put 140,000-odd 1342s into the data, and it is unknown.</p>
+  </div>
+</header>
+<div class="content">
+<nav class="jump-nav" aria-label="Evidence sections">
+  <a href="#established">Established</a>
+  <a href="#hypotheses">Hypotheses</a>
+  <a href="#caveats">Caveats</a>
+</nav>
+<section class="section prose" aria-labelledby="established">
 <h2 id="established">Established</h2>
 <ul>
   <li><strong>The figure is genuine.</strong> ABC News's "rank 4, 0.6%" reproduces the Slon104 snapshot of 14 August 2024 (168,286 of 29,229,307, 0.576%) to the rounding digit. The Slon104 method is a correct SHA-1 range lookup, reproduced here. <a href="sources.html#src-abc-2025">ABC</a>, <a href="sources.html#src-slon104-2024">Slon104</a>.</li>
@@ -12,7 +22,17 @@
   <li><strong>HIBP does not publish per-source counts.</strong> The count is "how many times it appears in the data set"; combo lists are loaded without row-level attribution; counts only increase. <a href="sources.html#src-hibp-api-docs">Docs</a>, <a href="sources.html#src-hibp-synthient-2025">Synthient post</a>.</li>
 </ul>
 
+</section>
+<section class="section" aria-labelledby="hypotheses">
 <h2 id="hypotheses">Hypotheses</h2>
+<nav class="hyp-index" aria-label="Compare hypotheses">
+  <ul>
+    <li><a href="#h3">Dataset composition</a><span>Best supported. Origin still unknown.</span></li>
+    <li><a href="#h1">Printed example</a><span>Not supported so far. The hypothesis this project started with.</span></li>
+    <li><a href="#h2">Memorable rearrangement</a><span>Not supported.</span></li>
+    <li><a href="#h4">Steady cultural association</a><span>Real, insufficient.</span></li>
+  </ul>
+</nav>
 
 <article class="hyp" id="h3">
   <h3>Dataset composition: a 2017-18 source carried a block of exact "1342" passwords</h3>
@@ -68,6 +88,8 @@
   </dl>
 </article>
 
+</section>
+<section class="section prose" aria-labelledby="caveats">
 <h2 id="caveats">Caveats</h2>
 <ul>
   <li>The 2024 snapshot is Slon104's file; it is corroborated by ABC's independently published shares but was not captured by this project.</li>
@@ -75,3 +97,5 @@
   <li>Automation could not read HathiTrust, the Internet Archive's full-text interface, Trove, CourtListener or Wayback copies of bank help pages. OCR drops digits in scanned mailers. Absence in snippet search is weak evidence about 1980s-2000s paper. See <a href="log.html#open-leads-ranked-by-how-much-they-would-move-the-question">open leads</a>.</li>
   <li>The co-cluster of other slow-growing codes (4200, 1951, 1022, 1945, 5678, 5150, 7007) may be demographic rather than same-source: 1945 and 1951 are birth years, and older cohorts are thinner in stealer logs.</li>
 </ul>
+</section>
+</div>

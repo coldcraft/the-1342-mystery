@@ -128,8 +128,9 @@ def md_to_html(md: str) -> tuple[str, list[tuple[int, str, str]]]:
             while i < n and lines[i].strip().startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
-            out.append('<div class="table-wrap"><table>')
-            out.append("<thead><tr>" + "".join(f"<th>{inline(h)}</th>" for h in header) + "</tr></thead>")
+            out.append('<p class="table-hint">Scroll the table to see all columns.</p>')
+            out.append('<div class="table-wrap" role="region" aria-label="Scrollable table" tabindex="0"><table>')
+            out.append("<thead><tr>" + "".join(f'<th scope="col">{inline(h)}</th>' for h in header) + "</tr></thead>")
             out.append("<tbody>")
             for r in rows:
                 r = r + [""] * (len(header) - len(r))
@@ -222,23 +223,34 @@ def source_anchor(rec: dict) -> str:
 
 
 def render_source_card(rec: dict) -> str:
-    links = [f'<a href="{esc(rec["url"])}">Original</a>']
+    source_id = source_anchor(rec)
+    links = [
+        f'<a href="{esc(rec["url"])}" id="{source_id}-original" '
+        f'aria-labelledby="{source_id}-original {source_id}-title">Original</a>'
+    ]
     if rec.get("archive_url"):
-        links.append(f'<a href="{esc(rec["archive_url"])}">Archive</a>')
+        links.append(
+            f'<a href="{esc(rec["archive_url"])}" id="{source_id}-archive" '
+            f'aria-labelledby="{source_id}-archive {source_id}-title">Archive</a>'
+        )
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in rec.get("tags", []))
     shows = inline(rec.get("shows", ""))
     uncertain = inline(rec.get("uncertain", "")) if rec.get("uncertain") else ""
     where = esc(rec.get("where", ""))
     return f"""
-<article class="source" id="{source_anchor(rec)}">
+<article class="source" id="{source_id}">
   <header>
     <span class="src-date">{esc(rec.get("artifact_date", ""))}</span>
-    <h3>{inline(rec["title"])}</h3>
+    <h3 id="{source_id}-title">{inline(rec["title"])}</h3>
     <div class="src-meta">{esc(rec.get("kind", ""))}{" · " + where if where else ""} · {esc(rec.get("org", ""))}</div>
   </header>
   <p class="shows"><strong>What it shows.</strong> {shows}</p>
   {f'<p class="uncertain"><strong>Uncertain.</strong> {uncertain}</p>' if uncertain else ''}
-  <footer>{" · ".join(links)} {tags}</footer>
+  <footer>
+    <div class="source-links">{"".join(links)}</div>
+    <div class="tags">{tags}</div>
+    <a class="source-index-link" href="#source-groups">All source groups</a>
+  </footer>
 </article>"""
 
 
@@ -265,9 +277,12 @@ def render_sources(sources: list[dict]) -> str:
     for g in order + [g for g in groups if g not in order]:
         if g not in groups:
             continue
-        out.append(f'<h2 id="{slugify(g)}">{esc(g)}</h2>')
+        group_id = slugify(g)
+        out.append(f'<section class="section source-group" aria-labelledby="{group_id}">')
+        out.append(f'<h2 id="{group_id}">{esc(g)}</h2>')
         recs = sorted(groups[g], key=lambda s: s.get("sort_date", s.get("artifact_date", "")))
         out.extend(render_source_card(r) for r in recs)
+        out.append("</section>")
     return "\n".join(out)
 
 
@@ -276,16 +291,16 @@ def render_sources(sources: list[dict]) -> str:
 # --------------------------------------------------------------------------
 def layout(cfg: dict, title: str, body: str, page: str, description: str) -> str:
     nav_items = [
-        ("index.html", "The mystery"),
+        ("index.html", "Mystery"),
         ("evidence.html", "Evidence"),
-        ("sources.html", "Source ledger"),
+        ("sources.html", "Sources"),
         ("log.html", "Research log"),
         ("contribute.html", "Help"),
     ]
-    nav = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if href == page else ""}>{label}</a>'
-        for href, label in nav_items
-    )
+    nav_links = []
+    for href, label in nav_items:
+        current = ' aria-current="page"' if href == page else ""
+        nav_links.append(f'<li><a href="{href}"{current}>{label}</a></li>')
     full_title = cfg["title"] if page == "index.html" else f"{title} · {cfg['title']}"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -303,16 +318,28 @@ def layout(cfg: dict, title: str, body: str, page: str, description: str) -> str
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="brand" href="index.html"><span class="digits">1342</span> <span class="brand-text">{esc(cfg["title"])}</span></a>
-  <nav aria-label="Site">{nav}</nav>
-  <a class="cta" href="{esc(cfg["issue_url"])}">Submit a lead</a>
+  <div class="mast-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-repeat" aria-hidden="true"><span>13</span><span>42</span></span>
+      <span>{esc(cfg["title"])}</span>
+    </a>
+    <a class="mast-cta button" href="{esc(cfg["issue_url"])}">Submit a lead</a>
+    <nav aria-label="Site"><ul>{"".join(nav_links)}</ul></nav>
+  </div>
 </header>
 <main id="main" tabindex="-1">
 {body}
 </main>
 <footer class="colophon">
-  <p>An open investigation. Text and source records are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code is MIT. Source material belongs to its publishers and is linked, not republished.</p>
-  <p><a href="{esc(cfg["repo_url"])}">Repository</a> · <a href="{esc(cfg["issue_url"])}">Submit a lead</a> · <a href="{esc(cfg["repo_url"])}/blob/main/CONTRIBUTING.md">Contributing</a> · Built {date.today().isoformat()}</p>
+  <div>
+    <p>An open investigation. Text and source records are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code is MIT. Source material belongs to its publishers and is linked, not republished.</p>
+    <ul aria-label="Project links">
+      <li><a href="{esc(cfg["repo_url"])}">Repository</a></li>
+      <li><a href="{esc(cfg["issue_url"])}">Submit a lead</a></li>
+      <li><a href="{esc(cfg["repo_url"])}/blob/main/CONTRIBUTING.md">Contributing</a></li>
+    </ul>
+    <p class="built">Built {date.today().isoformat()}</p>
+  </div>
 </footer>
 </body>
 </html>
@@ -349,14 +376,16 @@ def main() -> None:
     log_html = log_html.replace('href="raw/', f'href="{cfg["repo_url"]}/blob/main/research/raw/')
     log_html = log_html.replace('href="../data/"', f'href="{cfg["repo_url"]}/tree/main/data"')
     log_html = log_html.replace('href="../', f'href="{cfg["repo_url"]}/blob/main/')
-    toc_html = "<nav class=\"toc\" aria-label=\"Log sections\"><ul>" + "".join(
-        f'<li><a href="#{slug}">{esc(text)}</a></li>' for lvl, slug, text in log_toc if lvl == 2
-    ) + "</ul></nav>"
+    log_intro, divider, log_sections = log_html.partition("<h2 ")
+    toc_html = "<nav class=\"jump-nav toc\" aria-label=\"Log sections\">" + "".join(
+        f'<a href="#{slug}">{esc(text)}</a>' for lvl, slug, text in log_toc if lvl == 2
+    ) + "</nav>"
 
     tokens = {
         "{{timeline}}": render_timeline(sources),
         "{{sources}}": render_sources(sources),
-        "{{log}}": log_html,
+        "{{log_intro}}": log_intro,
+        "{{log}}": divider + log_sections,
         "{{log_toc}}": toc_html,
         "{{source_count}}": str(len(sources)),
         "{{issue_url}}": cfg["issue_url"],

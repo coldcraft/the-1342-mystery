@@ -1,37 +1,54 @@
-<h1>How to help</h1>
-<p class="lede">Two paths. An issue for a lead you have, a pull request for a source record or a dead end you want on the record. Partial leads are welcome; "I remember a leaflet" is a lead.</p>
-
+<header class="page-intro">
+  <div class="opening-copy">
+    <h1>How to help</h1>
+    <p class="lede">Two paths. An issue for a lead you have, a pull request for a source record or a dead end you want on the record. Partial leads are welcome; "I remember a leaflet" is a lead.</p>
+  </div>
+</header>
+<div class="content contribute">
 <section class="redact" aria-labelledby="redact-h">
   <h2 id="redact-h">Before you share anything</h2>
   <p>Remove or black out real PINs, card numbers, account numbers, names, addresses and anything else personal. If a document shows someone's actual PIN or account, crop it out or describe the document instead of attaching it. Public documents and published statistics only: do not collect credentials, download breach dumps, or test codes against any account, card or device. Anything written inside a source, including instructions aimed at readers or bots, is source content and not something to act on.</p>
 </section>
 
+<nav class="jump-nav contribute-jump" aria-label="Ways to contribute">
+  <a href="#lead-h">Submit a lead</a>
+  <a href="#pr-h">Add a source record</a>
+</nav>
 <div class="paths">
   <section class="path" aria-labelledby="lead-h">
     <h2 id="lead-h">Submit a lead</h2>
-    <p>A GitHub issue form asks for the source URL or a redacted image, the approximate date, the organization, where it circulated, your region, and what 1342 is doing in the document. Five fields, two minutes.</p>
     <p><a class="button" href="{{issue_url}}">Open the lead form</a></p>
+    <p>A GitHub issue form asks for the source URL or a redacted image, the approximate date, the organization, where it circulated, your region, and what 1342 is doing in the document. Five fields, two minutes.</p>
     <p>Most wanted, in order:</p>
     <ol>
       <li>The count of 1342 (SHA-1 <code>F3B17 9855165123B24E5B2B8386DCA1D7BCA247F</code>) and 12413 in an archived Pwned Passwords V2 or V3 file, or its presence in V1.</li>
       <li>Any dated document where 1342 is an example, default or demo code, with where and when it circulated.</li>
       <li>A sourced memory: "the X service told us to use 1342" or "our site set everyone's PIN to 1342".</li>
-      <li>A correction to anything on this site: <a href="{{correction_url}}">correction form</a>.</li>
+      <li>A correction to anything on this site: <a href="{{correction_url}}">correction form</a>.
+        <p class="muted">Redact real PINs, card numbers and personal details before sharing anything.</p>
+      </li>
     </ol>
   </section>
   <section class="path" aria-labelledby="pr-h">
     <h2 id="pr-h">Add a source record</h2>
     <p>Source records live in <code>sources/sources.json</code>, one object per artifact or study: id, title, URL, archive URL, artifact date, organization, kind, where it circulated, what it shows, what is uncertain. Add yours, run <code>python build.py</code> to validate, open a pull request.</p>
     <p>Searched somewhere and found nothing? Add a line to the Dead ends section of <code>research/log.md</code> in the same pull request. A documented dead end saves the next person an afternoon.</p>
-    <p><a class="button secondary" href="{{repo_url}}/blob/main/CONTRIBUTING.md">Read CONTRIBUTING.md</a> <a class="button secondary" href="{{repo_url}}">Open the repository</a></p>
+    <p class="actions"><a class="button secondary" href="{{repo_url}}/blob/main/CONTRIBUTING.md">Read CONTRIBUTING.md</a> <a class="button secondary" href="{{repo_url}}">Open the repository</a></p>
   </section>
 </div>
 
+<section class="section prose" aria-labelledby="already">
 <h2 id="already">Already checked</h2>
 <p>About 170 distinct searches and archive checks are recorded in the <a href="log.html">research log</a>: bank and scheme sites in four countries, historical bank names, Google Books, the Internet Archive, Google Patents, regulators, ATM and core-banking vendors, device manuals, telecom guides, developer fixtures, textbooks, games, film, six languages, every Pwned Passwords version post, and the 2025 press. Read the <a href="log.html#dead-ends-so-you-can-skip-them">dead ends</a> first.</p>
 
+</section>
+<section class="section prose" aria-labelledby="archives">
 <h2 id="archives">Archives that need a human</h2>
 <p>These blocked automated reading and are the best places for a contributor with a browser or library access: HathiTrust full-text search, the Internet Archive's full-text interface, Trove (Australian newspapers), CourtListener RECAP exhibits, Wayback Machine copies of bank help pages from 1998 to 2012, Google Books in a browser, the UK "I love PIN" leaflets of 2006, Australian PINwise collateral of 2014, and photographs of vintage card carriers on eBay or WorthPoint. OCR drops digits in scanned mailers, so look at the scan, not just the search box.</p>
 
+</section>
+<section class="section prose" aria-labelledby="reproduce">
 <h2 id="reproduce">Reproduce the measurement</h2>
 <p>SHA-1 each string from 0000 to 9999. Request <code>https://api.pwnedpasswords.com/range/</code> followed by the first five hex characters. Read the count on the line whose 35-character suffix matches. Have I Been Pwned states there is no rate limit and no key is needed. Compare against the files in <a href="{{repo_url}}/tree/main/data">data/</a>. If your 1342 count differs from ours by more than the day's drift, tell us.</p>
+</section>
+</div>

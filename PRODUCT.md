@@ -25,7 +25,7 @@ Read on phones from social links and on desktops by contributors working alongsi
 Public documents and published aggregate statistics only. No credential collection, no breach dumps, no testing codes against anything. Contributors must redact real PINs, card and account numbers and personal data. Source material is linked, not republished, unless clearly appropriate. Relative links only (repo subpath). No JavaScript required for any content or navigation.
 
 ## Brand Commitments
-[From the brief.] Restrained archival look; typography and documents do the work; at most one accent colour. Name: "The 1342 Mystery".
+[Pinned by the brief.] Printed Textile (`design-canon-op-art-textile-repeat`), in Read mode. Hard black and white, a continuous optical repeat, and one displaced band for 1342. The repeat shapes the masthead, section openers, data and source records. Long-form evidence is set at a readable measure on a solid ground. Name: "The 1342 Mystery".
 
 ## Evidence on Hand
 Verified starting sources (ABC News 2025 analysis, Slon104 repository and issue #2, DataGenetics 2012, patent US20080201264A1, HIBP documentation) plus three research passes in `research/raw/`. No images cleared for republication; artifacts are linked.
