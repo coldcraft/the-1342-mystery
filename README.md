@@ -7,8 +7,8 @@ This repository is an open investigation: a static site, a source ledger, a rese
 - The figure is genuine: ABC News's "rank 4, 0.6%" reproduces a 14 August 2024 snapshot of Have I Been Pwned's Pwned Passwords (168,286 of 29,229,307 four-digit strings).
 - The block was already complete by July 2018 (rank 3, 1.1%, in a 2018 analysis of the Pwned Passwords V3 file) and has barely grown since. Between August 2024 and December 2026 the corpus grew 9.5 times; 1342 grew 1.38 times, the least of all 10,000 strings. Today it is rank 83 at 0.084%.
 - It appears nowhere in pre-HIBP studies (DataGenetics 2012, Amitay 2011, Bonneau et al. 2012, Markert et al. 2020).
-- No bank, card network, ATM vendor, manual, telecom guide, textbook, game or film was found using 1342 as an example or default code. The earliest dated example of 1342 as an illustrative code is a 2007 payment-card patent application, which cannot explain a block that appeared a decade later.
-- The best-supported explanation is that one or a few sources loaded into Pwned Passwords between August 2017 and July 2018 carried roughly 140,000 to 160,000 exact "1342" passwords. Which source, and why, is the open question.
+- No bank, card network or ATM vendor was found using 1342 as an example. The earliest dated use of 1342 as a password is in a 2000 video game (*Persona 2: Eternal Punishment*); a 2007 payment-card patent and two arcade service manuals also use it. None can explain a block that appeared in 2017.
+- The cause is mechanical. 1342 is one of nine unrelated strings (`tudelft`, `wall.e`, `DIOSESFIEL`, `dpbk1234`, `U38fa39`, `PE#5GZ29PTZMSE`, `290966`, `12413`, `1342`) that sit at the same count in the 2017 combo lists: about 56,100 each in the 1.4-billion aggregate and about 162,200 each in Pwned Passwords. With the block removed, 1342 is an ordinary rare PIN at about rank 450. Which list or service the block came from is the open question.
 
 ## Layout
 

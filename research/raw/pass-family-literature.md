@@ -28,6 +28,6 @@ No public explanation of the nine-string plateau (tudelft, wall.e, DIOSESFIEL, d
 - Wikipedia's list of common passwords and its talk page: nothing.
 - Dutch-language search for tudelft as a common password: nothing.
 - Exact-phrase web searches on each string with "pwned passwords", "bots", "exploit.in", "anti public", "equal counts": nothing. Several multi-string queries were refused by the search tool as credential lookups.
-- Not reachable: Twitter/X and Mastodon search, Troy Hunt's Disqus comments, hashes.org (defunct), the Hashmob forum, 4iQ's Medium post (403; its table is an image).
+- Not searched in this pass: X, Mastodon, Troy Hunt's comment threads, the Hashmob forum, 4iQ's post. hashes.org is defunct. Mastodon, the comment threads and the 4iQ post were done in the third session (see the log); X and Hashmob are still open.
 
 The comments on the two Williams gists (12 on the V6 list) discuss cracking and licensing only.

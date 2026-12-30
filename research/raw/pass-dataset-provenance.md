@@ -157,7 +157,7 @@ What the numbers show about a single-source quirk:
 - Wang et al. 2017 full text: author-hosted PDF (wangdingg.weebly.com/.../asiaccs17_v10.pdf) 404; ACM record closed (Semantic Scholar: no OA PDF). Whether 1342 appears in their Chinese/English PIN tables is unknown.
 - 4iQ's December 2017 "1.4 billion" write-up (Medium) returned 403; secondary coverage gives only the top few passwords (123456 = 9,218,720 etc.), no 1342.
 - NCSC's original `PwnedPasswordsTop100k.txt` URL now serves an HTML page; the SecLists mirror was used instead.
-- Reddit (old.reddit.com, www.reddit.com) and Lobsters (Anubis bot wall) could not be fetched; web search surfaced no Reddit thread discussing 1342.
+- Reddit and Lobsters were not read in this pass; web search surfaced no Reddit thread discussing 1342. Reddit's whole archive was searched in the third session (see the log).
 - Hacker News: Algolia search for "1342 pin" returns only noise (ping/142/Pinterest); the ABC thread has no 1342 comment.
 - Boing Boing, FlowingData, PhoneArena, HotHardware, TechSpot: HTTP 403 to the fetcher; judged from search snippets only.
 - Information is Beautiful "Most common PINs" page: guessed slug 404; it is a redesign of Berry's 2012 data (per Kottke 2024), so nothing new expected.

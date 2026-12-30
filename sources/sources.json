@@ -87,6 +87,21 @@
     "tags": ["hibp", "sources"]
   },
   {
+    "id": "4iq-2017",
+    "title": "4iQ (Julio Casal), \"1.4 Billion Clear Text Credentials Discovered in a Single Database\"",
+    "url": "https://medium.com/4iqdelvedeep/1-4-billion-clear-text-credentials-discovered-in-a-single-database-3131d0a1ae14",
+    "archive_url": "https://web.archive.org/web/20171216141112/https://medium.com/4iqdelvedeep/1-4-billion-clear-text-credentials-discovered-in-a-single-database-3131d0a1ae14",
+    "artifact_date": "2017-12-08",
+    "sort_date": "2017-12-08",
+    "org": "4iQ",
+    "kind": "article",
+    "where": "Company blog on Medium",
+    "group": "Dataset provenance",
+    "shows": "Describes the aggregate the block is first seen in: a 41 GB dump found on 5 December 2017, last insert 29 November 2017, 1,400,553,869 credential pairs, built from Exploit.in, Anti Public and 133 further breaches, of which 385 million pairs were new relative to those two lists. Its top-40 password table has 1234 in 17th place at 468,554 and homelesspa 13th at 621,078, and stops at 220,363.",
+    "uncertain": "Read from the Wayback capture of 16 December 2017. The table is an image and was read by eye. It stops well above the block's 56,000, so it neither shows nor excludes the nine strings.",
+    "tags": ["breachcompilation", "provenance"]
+  },
+  {
     "id": "breachcompilation-top1000-2018",
     "title": "Viktor Szépe, \"BreachCompilation TOP 1000 passwords\" (GitHub gist)",
     "url": "https://gist.github.com/szepeviktor/2a103a61fc3d5236feb5d497280aabf8",
@@ -99,7 +114,7 @@
     "group": "Dataset provenance",
     "timeline": "Earliest dated count found. In the top 1,000 passwords of the 1.4-billion-credential aggregate of December 2017, 1342 appears 57,304 times, the fourth four-digit string, just below 0000 (58,921). Eight unrelated strings sit beside it with almost the same count, 56,073 to 56,611.",
     "shows": "Counts in the BreachCompilation aggregate: 1342 57,304 (rank 336 of 1,000); 12413 56,223; 290966 56,611; wall.e 56,261; tudelft 56,186; DIOSESFIEL 56,165; PE#5GZ29PTZMSE 56,154; dpbk1234 56,091; U38fa39 56,073. For comparison 1234 468,344, 1111 94,884, 0000 58,921. A second plateau: gwerty123, zag12wsx, gwerty and 1g2w3e4r at 200,874 to 201,269 each.",
-    "uncertain": "A third-party tabulation of a leaked aggregate; this project has not seen and will not download the underlying file. The gist does not say how lines were counted or whether case was folded.",
+    "uncertain": "A third-party tabulation of a leaked aggregate; the underlying file was not read. The gist does not say how lines were counted or whether case was folded. 4iQ's own table gives 1234 as 468,554 against the gist's 468,344, so the two counts agree to 0.05%.",
     "tags": ["breachcompilation", "1342-reported", "equal-count-family"]
   },
   {
@@ -391,6 +406,22 @@
     "tags": ["hibp", "own-measurement"]
   },
   {
+    "id": "persona2-ep-2000",
+    "title": "Persona 2: Eternal Punishment (Atlus, PlayStation); Prima's Official Strategy Guide by John Shivers",
+    "url": "https://archive.org/details/persona-2-eternal-punishmentprimas-official-strategy-guide-2004",
+    "archive_url": "",
+    "artifact_date": "2000",
+    "sort_date": "2000-01-01",
+    "org": "Atlus (game); Prima Games (guide)",
+    "kind": "book",
+    "where": "Role-playing game released in 2000; printed strategy guide, copyright 2000-2004",
+    "group": "Dated artifacts",
+    "timeline": "Earliest dated example found of 1342 as a password. In Persona 2: Eternal Punishment a locked room opens when the player enters 1342, and the printed guide says so.",
+    "shows": "Guide text: \"You reach the game room. Input the password \"1342\" and the door opens, letting you fight the Haunted Taxi.\" A 2022 fan guide to the PSP version gives the same digits and says a security guard in the building gives a clue to them (https://archive.org/details/p2ep-guide).",
+    "uncertain": "Read from the Internet Archive's scanned text, not the page image. Whether the Japanese release uses the same digits was not checked. A password in one side quest reaches players of that game; it does not explain a block of 162,000 or the eight strings that came with it.",
+    "tags": ["earliest-example", "game", "printed"]
+  },
+  {
     "id": "patent-2007",
     "title": "US 2007/0241183 A1, \"PIN-secured dynamic magnetic stripe payment card\" (Brown and Chatelain)",
     "url": "https://patents.google.com/patent/US20070241183A1/en",
@@ -400,10 +431,10 @@
     "kind": "patent",
     "where": "USPTO publication, 18 October 2007",
     "group": "Dated artifacts",
-    "timeline": "Earliest dated example found of 1342 used as an illustrative code. In a \"cognitive template\" example a dynamic-PIN card displays 1342 and the user is meant to type 2341. Filed 17 February 2007, priority claimed to 14 April 2006.",
+    "timeline": "A payment-card patent application uses 1342 as an illustrative code: a dynamic-PIN card displays 1342 and the user is meant to type 2341. Filed 17 February 2007, priority claimed to 14 April 2006. It was the earliest example found until a 2000 video game turned up.",
     "shows": "Detailed description: \"E.g., the user remembers to transpose the first and fourth digits displayed to get a real result. So if \"1342\" were displayed, the user would know to use \"2341\" for the PIN value that time.\" 1342 is a hypothetical one-time display value, not a PIN anyone was told to use.",
     "uncertain": "Whether the earlier application 11/404,660 (April 2006, a fraud-detection subject) contains the sentence was not checked. No evidence that any QSecure pilot card or marketing reused the example.",
-    "tags": ["earliest-example", "patent", "payment-card"]
+    "tags": ["patent", "payment-card"]
   },
   {
     "id": "patent-2008",
@@ -432,6 +463,22 @@
     "shows": "The granted member of the family. Does not contain 1342 or 2341. The example did not survive into the granted claims or description.",
     "uncertain": "",
     "tags": ["patent", "no-1342"]
+  },
+  {
+    "id": "arcade-bookkeeping-2013",
+    "title": "Triple Turn operation manual and Ball Spectacular manual (arcade redemption machines)",
+    "url": "https://archive.org/details/manualzilla-id-6037012",
+    "archive_url": "",
+    "artifact_date": "2013",
+    "sort_date": "2013-03-04",
+    "org": "Maker's name is garbled in the scanned text; both copies carry the stamp of the distributor BMI Gaming",
+    "kind": "manual",
+    "where": "Operator manuals for coin-operated machines; wiring sheets in the Triple Turn manual are dated December 2012 and March 2013",
+    "group": "Dated artifacts",
+    "timeline": "Two arcade redemption machines ship with 1342 as the factory password for clearing their bookkeeping records.",
+    "shows": "Triple Turn: \"BOOKKEEPING(Data Initialization)...Input 4 digits password( \"1342\" ) to clear all records in BOOKKEEPING.\" Ball Spectacular: \"Input password (1342) to reset to factory default.\" (https://archive.org/details/manualzilla-id-6023861). The same firmware menu, so probably one maker.",
+    "uncertain": "A service code typed on a cabinet by arcade operators, not an account password, so it would not reach a leaked credential list. The Ball Spectacular manual is undated.",
+    "tags": ["factory-code", "manual", "printed"]
   },
   {
     "id": "firing-order",
