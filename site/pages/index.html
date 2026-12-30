@@ -1,0 +1,79 @@
+<section class="hero">
+  <div>
+    <h1>Why <span class="digits">1342</span>?</h1>
+    <p class="lede">In the leaked-password data behind the 2025 headlines about weak PINs, the fourth most common four-digit code was 1342. Every other scramble of 1234 is rare.</p>
+    <ol class="ranks" aria-label="Most common four-digit strings, August 2024">
+      <li><span class="r">1</span><span class="pin">1234</span><span class="bar" style="width:100%" aria-hidden="true"></span><span class="pct">9.01%</span></li>
+      <li><span class="r">2</span><span class="pin">1111</span><span class="bar" style="width:17.5%" aria-hidden="true"></span><span class="pct">1.58%</span></li>
+      <li><span class="r">3</span><span class="pin">0000</span><span class="bar" style="width:12.4%" aria-hidden="true"></span><span class="pct">1.12%</span></li>
+      <li class="is-1342"><span class="r">4</span><span class="pin">1342</span><span class="bar" style="width:6.4%" aria-hidden="true"></span><span class="pct">0.58%</span></li>
+      <li><span class="r">5</span><span class="pin">1212</span><span class="bar" style="width:4.5%" aria-hidden="true"></span><span class="pct">0.40%</span></li>
+      <li class="gap" aria-hidden="true">· · ·</li>
+      <li><span class="r">18</span><span class="pin">4321</span><span class="bar" style="width:2.4%" aria-hidden="true"></span><span class="pct">0.21%</span></li>
+      <li><span class="r">145</span><span class="pin">1324</span><span class="bar" style="width:0.5%" aria-hidden="true"></span><span class="pct">0.05%</span></li>
+      <li><span class="r">378</span><span class="pin">1243</span><span class="bar" style="width:0.3%" aria-hidden="true"></span><span class="pct">0.03%</span></li>
+    </ol>
+    <p class="caption">Share of 29,229,307 four-digit strings in Have I Been Pwned's Pwned Passwords, 14 August 2024 snapshot, the data behind the ABC News table of 28 January 2025. Source: <a href="sources.html#src-slon104-2024">Slon104 count file</a>, reproduced from the public range API; ABC's published shares (9.0, 1.6, 1.1, 0.6, 0.4%) match it to the rounding digit. Full table in the <a href="{{repo_url}}/tree/main/data">data folder</a>.</p>
+  </div>
+  <aside class="help" aria-labelledby="help-h">
+    <h2 id="help-h" style="border:0;margin:0 0 .5rem;padding:0;font-size:1.25rem">Have you seen 1342 somewhere?</h2>
+    <p>A bank leaflet, a manual, a demo screen, a training deck, a default code, a dataset. Any dated example, even half-remembered, is a lead. We will check it and credit you.</p>
+    <div class="actions">
+      <a class="button" href="{{issue_url}}">Submit a lead</a>
+      <a class="button secondary" href="contribute.html">Other ways to help</a>
+    </div>
+    <p class="muted" style="font-size:.88rem;margin-top:.9rem">Redact real PINs, card numbers and personal details before sharing anything.</p>
+  </aside>
+</section>
+
+<h2 id="mystery">The mystery</h2>
+<p>A scrambled 1234, yes. But people who scramble 1234 pick 1324 or 4321, and in this data those were twelve and three times rarer than 1342. Nobody who published the figure explained it; the ABC said some people "tried to be clever", and every later article repeated the number. This site is an open investigation into where 1342 came from, with a public source ledger and a log of what has already been checked.</p>
+
+<h2 id="twist">What we found</h2>
+<p class="lede">The block of 1342s is real, it is old, and it has stopped growing.</p>
+<ul>
+  <li><strong>It was there in 2018.</strong> A blog analysis of the Pwned Passwords V3 file, published 13 October 2018, already had 1342 at rank 3 with 1.1% of 14.5 million four-digit strings, about 159,000 occurrences. Nobody remarked on it for six years. <a href="sources.html#src-avian-2018">Source.</a></li>
+  <li><strong>It does not grow.</strong> Between August 2024 and December 2026 the corpus of four-digit strings grew 9.5 times. 1234 grew 11.5 times, 4321 10.5 times, 1324 8.6 times, 1243 9.2 times. 1342 grew 1.38 times, the lowest of all 10,000 strings. <a href="sources.html#src-this-2026-scan">Source.</a></li>
+  <li><strong>It is no longer in the top 50.</strong> Today 1342 is rank 83 at 0.084%. Anyone who repeats the ABC method now will not see it.</li>
+  <li><strong>It did not exist before Have I Been Pwned.</strong> Nick Berry's 2012 analysis of 3.4 million four-digit passwords does not list it; in that ordering it sits around rank 572, below 1324, 1243, 1423 and 1432. <a href="sources.html#src-datagenetics-2012">Source.</a></li>
+</ul>
+<p>Put together: roughly 140,000 to 160,000 "1342" passwords entered Pwned Passwords between August 2017 and July 2018, with the Exploit.in, Anti Public and Onliner Spambot combo lists, the 1.4-billion-credential aggregate, Pemiblanc, or a smaller source of that window, and nothing since has added to them at more than the ordinary rate. That rules out a general human habit and points at one or a few leaked databases. <strong>Which database, and what 1342 was doing in it, is the open question.</strong> A five-digit code, 12413, shows the same frozen signature and may share the source.</p>
+<p><a href="evidence.html">The hypotheses and the evidence for each</a>.</p>
+
+<h2 id="arrangements">The 24 arrangements of 1234</h2>
+<p>Counts in the August 2024 snapshot. If 1342 were just "a clever 1234", it would sit with its siblings.</p>
+<ol class="perms" aria-label="All arrangements of the digits 1 to 4, August 2024 counts">
+  <li class="is-1234"><span class="pin">1234</span><span class="n">2,633,239</span></li>
+  <li class="is-1342"><span class="pin">1342</span><span class="n">168,286</span></li>
+  <li><span class="pin">4321</span><span class="n">62,066</span></li>
+  <li><span class="pin">1324</span><span class="n">13,948</span></li>
+  <li><span class="pin">1432</span><span class="n">10,487</span></li>
+  <li><span class="pin">1243</span><span class="n">7,726</span></li>
+  <li><span class="pin">1423</span><span class="n">6,119</span></li>
+  <li><span class="pin">3214</span><span class="n">6,064</span></li>
+  <li><span class="pin">2143</span><span class="n">5,868</span></li>
+  <li><span class="pin">2134</span><span class="n">4,873</span></li>
+  <li><span class="pin">2314</span><span class="n">4,125</span></li>
+  <li><span class="pin">4123</span><span class="n">3,960</span></li>
+  <li><span class="pin">2413</span><span class="n">3,766</span></li>
+  <li><span class="pin">2341</span><span class="n">3,480</span></li>
+  <li><span class="pin">3412</span><span class="n">3,227</span></li>
+  <li><span class="pin">4231</span><span class="n">3,102</span></li>
+  <li><span class="pin">2431</span><span class="n">3,028</span></li>
+  <li><span class="pin">3142</span><span class="n">2,960</span></li>
+  <li><span class="pin">4312</span><span class="n">2,769</span></li>
+  <li><span class="pin">3124</span><span class="n">2,718</span></li>
+  <li><span class="pin">4213</span><span class="n">2,573</span></li>
+  <li><span class="pin">3421</span><span class="n">2,562</span></li>
+  <li><span class="pin">4132</span><span class="n">2,352</span></li>
+  <li><span class="pin">3241</span><span class="n">2,136</span></li>
+</ol>
+<p class="caption">Growth to December 2026 for each arrangement is in <a href="{{repo_url}}/blob/main/data/permutations-1234.csv">permutations-1234.csv</a>.</p>
+
+<h2 id="timeline">Timeline</h2>
+<p>Dated public record. Each entry links to its source record, which states what the document shows and what remains uncertain.</p>
+{{timeline}}
+
+<h2 id="help">How to help</h2>
+<p>The most useful single contribution is a count of 1342 in an archived Pwned Passwords V1, V2 or V3 file, which would bracket when the block arrived. The second is any dated document where 1342 appears as an example, default or demo code. The third is a correction: if something here is wrong, say so.</p>
+<p><a class="button" href="{{issue_url}}">Submit a lead</a> <a class="button secondary" href="{{correction_url}}">File a correction</a> <a class="button secondary" href="log.html">Read what has been checked</a></p>

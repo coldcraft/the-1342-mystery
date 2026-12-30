@@ -1,0 +1,77 @@
+<h1>Evidence and hypotheses</h1>
+<p class="lede">What is established, what is inferred, and what discovery would move each explanation forward. Terms are kept apart on purpose: <em>earliest observation</em> is the first published measurement of the anomaly; <em>earliest example</em> is the oldest dated document using 1342 as a code; <em>origin</em> is what put 140,000-odd 1342s into the data, and it is unknown.</p>
+
+<h2 id="established">Established</h2>
+<ul>
+  <li><strong>The figure is genuine.</strong> ABC News's "rank 4, 0.6%" reproduces the Slon104 snapshot of 14 August 2024 (168,286 of 29,229,307, 0.576%) to the rounding digit. The Slon104 method is a correct SHA-1 range lookup, reproduced here. <a href="sources.html#src-abc-2025">ABC</a>, <a href="sources.html#src-slon104-2024">Slon104</a>.</li>
+  <li><strong>Every later article repeated ABC.</strong> CNBC, Malwarebytes, TidBITS, PC-WELT, National Seniors, Habr and a dozen others measured nothing. The 135-comment Hacker News thread never mentions 1342. <a href="sources.html#commentary-and-reuse">Commentary records</a>.</li>
+  <li><strong>Earliest observation: July 2018 data, published October 2018.</strong> Šolc's analysis of the Pwned Passwords V3 file has 1342 at rank 3 with 1.1% of 14,479,676. <a href="sources.html#src-avian-2018">Source</a>. The NCSC's April 2019 whole-corpus list has it at overall rank 276, the third four-digit string. <a href="sources.html#src-ncsc-2019">Source</a>.</li>
+  <li><strong>The count is frozen.</strong> About 159,000 in July 2018; 168,286 in August 2024; 231,513 on 30 December 2026, while the four-digit corpus went from 14.5 million to 29.2 million to 277 million. 1342's 1.38-times growth since 2024 is the lowest of all 10,000 strings; its 63,000 new occurrences are exactly the rate of the other arrangements of 1234. <a href="sources.html#src-this-2026-scan">Source</a>.</li>
+  <li><strong>Pre-HIBP corpora show nothing.</strong> Absent from DataGenetics 2012 (3.4M), Amitay 2011 (204,508 iPhone passcodes), Bonneau et al. 2012 (RockYou) and Markert et al. 2020. In 2012-order lists it ranks about 572nd and eighth among the non-trivial arrangements of 1234. <a href="sources.html#published-statistics">Statistics records</a>.</li>
+  <li><strong>Earliest example as a code: 17 February 2007.</strong> A payment-card patent application uses "1342" as a hypothetical value shown on a card display; the PIN the user types is 2341. The sentence recurs in the 2008 continuation and is dropped from the 2012 grant. Reach: patent examiners. <a href="sources.html#src-patent-2007">Source</a>.</li>
+  <li><strong>HIBP does not publish per-source counts.</strong> The count is "how many times it appears in the data set"; combo lists are loaded without row-level attribution; counts only increase. <a href="sources.html#src-hibp-api-docs">Docs</a>, <a href="sources.html#src-hibp-synthient-2025">Synthient post</a>.</li>
+</ul>
+
+<h2 id="hypotheses">Hypotheses</h2>
+
+<article class="hyp" id="h3">
+  <h3>Dataset composition: a 2017-18 source carried a block of exact "1342" passwords</h3>
+  <span class="verdict">Best supported. Origin still unknown.</span>
+  <dl>
+    <dt>For</dt>
+    <dd><p>Fits every dated number: complete by July 2018, flat through 2024, flat through the 2025 ingestions of hundreds of millions of fresh credentials. Absent from corpora assembled before HIBP. A second pattern-less code, 12413, shows the same frozen signature (162,719 in 2024, 189,429 now, 1.16 times growth while 12345 grew 8.9 times).</p></dd>
+    <dt>Against</dt>
+    <dd><p>Nothing yet identifies the source. The growth argument assumes HIBP never re-bases counts, which its version posts state but its documentation does not. The 12413 link is a resemblance, not a demonstrated shared origin.</p></dd>
+    <dt>Variants</dt>
+    <dd><p>A site that assigned 1342 as a default or placeholder numeric PIN. Bulk-registered or bot accounts created with one fixed password. A test or fixture artifact. One source repackaged in several combo lists and counted each time. These look identical from the outside; only per-source counts separate them.</p></dd>
+    <dt>What would move it</dt>
+    <dd><p>The count of SHA-1 <code>F3B179855165123B24E5B2B8386DCA1D7BCA247F</code> in the archived Pwned Passwords V2 (Feb 2018) file, and its presence in V1 (Aug 2017). Per-source counts of exact "1342" and "12413" in the 2017 aggregations, from someone with lawful research access. A statement from the HIBP maintainers.</p></dd>
+  </dl>
+</article>
+
+<article class="hyp" id="h1">
+  <h3>Printed example: a bank mailer, card carrier, manual or training deck showed 1342</h3>
+  <span class="verdict">Not supported so far. The hypothesis this project started with.</span>
+  <dl>
+    <dt>For</dt>
+    <dd><p>Examples in mass-distributed material do shape choices, and 1342 is the kind of value a writer picks when told not to use 1234. The 2007 patent shows a payment-card engineer reaching for exactly that value.</p></dd>
+    <dt>Against</dt>
+    <dd><p>About 130 searches and archive checks across bank, scheme, regulator, ATM-vendor, prepaid, EBT, gift-card and core-banking material in six languages found no such document. Bank card PINs are not what leaks into web-password corpora. A printed example in circulation would keep recruiting users, so 1342 would have grown with the 2025 data. It did not. The patent reached patent examiners, a decade before the block appeared.</p></dd>
+    <dt>What would move it</dt>
+    <dd><p>A dated scan of any mass-distributed document, from any organization, where 1342 is the example PIN, together with evidence of circulation (print run, region, years). Even then it would need a path from paper to a 2017 password dump; a web service that told users to "choose a PIN, for example 1342" would fit better than a bank.</p></dd>
+  </dl>
+</article>
+
+<article class="hyp" id="h2">
+  <h3>Memorable rearrangement: people "mix up" 1234 and land on 1342</h3>
+  <span class="verdict">Not supported.</span>
+  <dl>
+    <dt>For</dt>
+    <dd><p>It is a permutation of 1234, and the 1234 family carries about a fifth of all four-digit mass.</p></dd>
+    <dt>Against</dt>
+    <dd><p>On a phone keypad (1-2-3 on top) or a PC numpad (7-8-9 on top), 1342 is a crossed three-stroke zigzag, not a line, box, corner set or swipe. The "vertical swipe" claim in one article is geometrically false. The simpler rearrangements 1324, 1243 and 4321 were more common than 1342 in 2012 data and have grown 6 to 12 times since 2024 while 1342 grew 1.38 times. Bonneau et al.'s keypad and numeric features predict 1342 at baseline, and it was at baseline in RockYou and the iPhone data.</p></dd>
+    <dt>What would move it</dt>
+    <dd><p>A corpus assembled independently of HIBP's 2017-18 sources in which 1342 outranks 1324 and 4321. None is known.</p></dd>
+  </dl>
+</article>
+
+<article class="hyp" id="h4">
+  <h3>Steady cultural association: engine firing order, a Chinese love code</h3>
+  <span class="verdict">Real, insufficient.</span>
+  <dl>
+    <dt>For</dt>
+    <dd><p>1-3-4-2 is the standard firing order of inline-four engines, printed in a century of workshop manuals and on engine blocks; three Russian commenters independently offered it. 1342 is also a minor Chinese homophone love code (一生是爱).</p></dd>
+    <dt>Against</dt>
+    <dd><p>A stable association predicts a stable share across time and sources. The block appeared once and stopped. At most these account for part of 1342's organic 0.04 to 0.08%.</p></dd>
+    <dt>What would move it</dt>
+    <dd><p>Evidence that one of the 2017-18 sources was a motoring or automotive community, or a Chinese service, with a four-digit PIN field.</p></dd>
+  </dl>
+</article>
+
+<h2 id="caveats">Caveats</h2>
+<ul>
+  <li>The 2024 snapshot is Slon104's file; it is corroborated by ABC's independently published shares but was not captured by this project.</li>
+  <li>The 2018 share is rounded to 1.1%, so the implied count is 152,000 to 167,000.</li>
+  <li>Automation could not read HathiTrust, the Internet Archive's full-text interface, Trove, CourtListener or Wayback copies of bank help pages. OCR drops digits in scanned mailers. Absence in snippet search is weak evidence about 1980s-2000s paper. See <a href="log.html#open-leads-ranked-by-how-much-they-would-move-the-question">open leads</a>.</li>
+  <li>The co-cluster of other slow-growing codes (4200, 1951, 1022, 1945, 5678, 5150, 7007) may be demographic rather than same-source: 1945 and 1951 are birth years, and older cohorts are thinner in stealer logs.</li>
+</ul>

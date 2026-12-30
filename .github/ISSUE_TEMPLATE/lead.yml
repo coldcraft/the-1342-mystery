@@ -1,0 +1,98 @@
+name: Submit a lead
+description: A document, scan, screenshot, memory or dataset where 1342 appears as an example, default or demo code. Partial leads are welcome.
+title: "Lead: "
+labels: ["lead", "needs-verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Before you write anything: **redact real PINs, card numbers, account numbers, names, addresses and anything else personal.** If the artifact shows someone's actual PIN or account, crop or black it out first, or describe it instead of attaching it.
+        
+        Partial leads are useful. "I remember a bank leaflet from the 90s that used 1342" is worth filing, even without the leaflet.
+  - type: input
+    id: source
+    attributes:
+      label: Source URL or archive link
+      description: Where can we see this? A web page, a Wayback Machine capture, an archive.org scan, a Google Books page, a patent, a catalogue record. If you have only a photo, say so here and attach a redacted image below.
+      placeholder: https://web.archive.org/web/...
+    validations:
+      required: false
+  - type: input
+    id: date
+    attributes:
+      label: Approximate date of the artifact
+      description: When was this printed, published or in use? A year or a decade is fine.
+      placeholder: "c. 1998, or 2004-2006"
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+      description: Who produced or distributed it? Bank, card network, manufacturer, carrier, publisher, game studio, school board...
+      placeholder: "e.g. NationsBank, Panasonic, a UK textbook publisher"
+    validations:
+      required: true
+  - type: dropdown
+    id: circulation
+    attributes:
+      label: Where did it circulate?
+      description: Who would have seen it, roughly?
+      options:
+        - Mailed to customers (card carrier, PIN mailer, statement insert)
+        - Printed packaging or in-box leaflet
+        - Device or software manual
+        - On-screen (ATM, phone, TV, game, website, app)
+        - Training or internal material
+        - Textbook, exam or classroom
+        - Advertisement, film or TV
+        - A dataset or published statistic
+        - Not sure / other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: role
+    attributes:
+      label: What is 1342 doing in the document?
+      description: Is it an example PIN, a default code, a demo value on a screen, a code players had to enter, a test fixture? Quote the surrounding words if you can.
+      placeholder: 'e.g. "Enter your PIN, for example 1342, then press OK"'
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Country or region
+      options:
+        - United States
+        - Canada
+        - United Kingdom or Ireland
+        - Australia or New Zealand
+        - Continental Europe
+        - Russia or former USSR
+        - China, Japan, Korea
+        - Latin America
+        - Elsewhere
+        - Unknown
+    validations:
+      required: false
+  - type: textarea
+    id: image
+    attributes:
+      label: Redacted image (optional)
+      description: Drag a cropped, redacted photo or screenshot here. Remove or black out any real PIN, card number, account number, name or address first.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: How you found it, how sure you are, what you could not confirm, whether you can get a better scan.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Redaction check
+      options:
+        - label: I have removed or redacted any real PIN, card number, account detail or personal information from what I am submitting.
+          required: true

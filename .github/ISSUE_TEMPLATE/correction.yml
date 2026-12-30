@@ -1,0 +1,23 @@
+name: Correction or counter-evidence
+description: Something on the site or in the research log is wrong, or you have evidence against one of the hypotheses.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, or what cuts against which hypothesis?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+    validations:
+      required: false

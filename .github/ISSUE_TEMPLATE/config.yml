@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the research log first
+    url: https://github.com/coldcraft/the-1342-mystery/blob/main/research/log.md
+    about: See which archives, banks and search variants have already been checked before submitting.
