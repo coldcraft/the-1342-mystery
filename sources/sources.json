@@ -537,6 +537,36 @@
     "tags": ["coincidence"]
   },
   {
+    "id": "gizmodo-uk-cluley-2017",
+    "title": "Gizmodo UK, \"2016 Top Passwords\" (citing Graham Cluley)",
+    "url": "http://www.gizmodo.co.uk/2017/01/2016-top-passwords/",
+    "archive_url": "https://web.archive.org/web/2017/http://www.gizmodo.co.uk/2017/01/2016-top-passwords/",
+    "artifact_date": "2017-01",
+    "sort_date": "2017-01-18",
+    "org": "Gizmodo UK; Graham Cluley",
+    "kind": "article",
+    "where": "Tech press, cited by Japanese and English-language blogs",
+    "group": "Published statistics",
+    "shows": "Attributed 18atcskd2w and 3rJs1la7qe to spam bots that create fake accounts on forums and comment sections to sell waist-slimming gadgets and erectile dysfunction drugs. Cited by the sci.tea-nifty.com blog post. Graham Cluley is the earliest named attribution of high-count random-looking passwords to automated account creation.",
+    "uncertain": "The Gizmodo UK URL is dead (site shut down). The attribution is from Graham Cluley, a well-known security journalist, but no primary source or evidence is cited for the spam-bot claim. These two strings are not members of the nine-string family.",
+    "tags": ["bot-farm", "attribution"]
+  },
+  {
+    "id": "sci-tea-nifty-2017",
+    "title": "sci.tea-nifty.com, \"使ってはいけないパスワード2016年版、18atcskd2wと3rjs1la7qeとは何か？\"",
+    "url": "https://sci.tea-nifty.com/blog/2017/01/201618atcskd2w3.html",
+    "archive_url": "https://web.archive.org/web/20251216022130/https://sci.tea-nifty.com/blog/2017/01/201618atcskd2w3.html",
+    "artifact_date": "2017-01-18",
+    "sort_date": "2017-01-18",
+    "org": "Fallen Physicist, Rising Engineer (personal blog)",
+    "kind": "blog post",
+    "where": "Japanese-language tech blog; linked on X by @nhhi122 and @tonagai",
+    "group": "Published statistics",
+    "shows": "Relays Graham Cluley's explanation from Gizmodo UK: 18atcskd2w and 3rjs1la7qe are passwords used by spam bots creating fake forum and comment-section accounts. Live site returned 403; read via Wayback Machine capture of 16 December 2025.",
+    "uncertain": "A relay of Cluley's claim, not an independent analysis. These two strings are not members of the nine-string family but are the same class of artifact.",
+    "tags": ["bot-farm", "attribution"]
+  },
+  {
     "id": "hpi-2023",
     "title": "Hasso-Plattner-Institut, \"123456789: Das beliebteste Passwort 2023\"",
     "url": "https://hpi.de/news/jahrgaenge/2023/123456789-ist-das-beliebteste-passwort-2023-in-deutschland.html",
